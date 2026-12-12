@@ -1,0 +1,1614 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Md Aminul Islam · Photophysical &amp; Computational Chemistry</title>
+<meta name="claude:search" content="Personal academic website of a photophysical chemistry researcher. Visitors read about electroabsorption and Stark fluorescence spectroscopy combined with DFT and TD-DFT calculations, rotate an interactive molecule to view frontier orbitals, and explore simulated spectra. Dark animated hero, figure plates, publications, skills and a contact form; a researcher portfolio or academic homepage.">
+<meta name="description" content="Md Aminul Islam, M.Sc. researcher and MEXT Scholar at Muroran Institute of Technology, Japan. Electroabsorption and Stark fluorescence spectroscopy combined with DFT and TD-DFT calculations to study charge-transfer states of luminescent non-fullerene acceptors.">
+<meta name="keywords" content="Md Aminul Islam, photophysical chemistry, electroabsorption spectroscopy, Stark fluorescence, DFT, TD-DFT, charge transfer, BODIPY, BOPHY, non-fullerene acceptor, Muroran Institute of Technology, MEXT">
+<meta name="author" content="Md Aminul Islam">
+<meta name="theme-color" content="#060a17">
+<link rel="canonical" href="https://md-aminulislam.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://md-aminulislam.github.io/">
+<meta property="og:title" content="Md Aminul Islam · Photophysical & Computational Chemistry">
+<meta property="og:description" content="Electric-field spectroscopy and DFT/TD-DFT for charge-transfer states of organic photovoltaic materials. Muroran Institute of Technology, Japan.">
+<meta property="og:image" content="https://md-aminulislam.github.io/aminul.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%236d5cff'/%3E%3Cstop offset='.5' stop-color='%2322c7a9'/%3E%3Cstop offset='1' stop-color='%23ff8a4c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23060a17'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' text-anchor='middle' fill='url(%23g)'%3EAI%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Md Aminul Islam","jobTitle":"M.Sc. Graduate Research Student, MEXT Scholar","affiliation":{"@type":"CollegeOrUniversity","name":"Muroran Institute of Technology"},"alumniOf":"Jashore University of Science and Technology","email":"mailto:aminul.ac@yahoo.com","url":"https://md-aminulislam.github.io/","image":"https://md-aminulislam.github.io/aminul.jpg","knowsAbout":["Electroabsorption spectroscopy","Stark fluorescence spectroscopy","Density functional theory","Time-dependent density functional theory","Charge-transfer states","Non-fullerene acceptors","Photophysical chemistry"],"sameAs":["https://scholar.google.com/citations?user=Xc_8dxcAAAAJ&hl=en","https://www.researchgate.net/profile/Md-Islam-2297","https://www.linkedin.com/in/md-aminul-islam-40bb31438/"]}
+</script>
+<style>
+/* Design: dark "photon" hero with a living particle field and spectral accents; content on warm paper (or deep ink in dark mode) with serif display headings, mono labels and figure plates. Experiment (EA/SF) and theory (DFT/TD-DFT) share equal billing. */
+:root{
+  --bg:#f6f5f1; --band:#eeece5; --plate:#ffffff; --ink:#10152a; --muted:#5a6378; --line:#dedbd1;
+  --accent:#3a45c9; --accent-soft:#e7e9fb; --emit:#0d9670; --emit-soft:#dcf2e9; --ct:#de5f27; --ct-soft:#fbe6db;
+  --violet:#7346d4; --violet-soft:#eee6fb; --sky:#1687c9; --sky-soft:#ddeffa; --gold:#c08a12;
+  --hero:#060a17; --hero-ink:#eef2fc; --hero-muted:#a3aecb;
+  --display:"Times New Roman",Times,"Liberation Serif",serif;
+  --sans:"Times New Roman",Times,"Liberation Serif",serif;
+  --mono:"Times New Roman",Times,"Liberation Serif",serif;
+  --spectrum:linear-gradient(90deg,#6d5cff,#3a8bff 22%,#22c7a9 45%,#b9d935 62%,#ffb23f 78%,#ff5e5e);
+  --shadow:0 1px 2px rgba(16,21,42,.05),0 8px 28px rgba(16,21,42,.07);
+  --radius:14px; color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#070b17; --band:#0b1121; --plate:#0f172b; --ink:#e7ecf7; --muted:#9ba6c1; --line:#1f2a44;
+  --accent:#93a3ff; --accent-soft:#1a2347; --emit:#4fd6a3; --emit-soft:#112a22; --ct:#ff9a66; --ct-soft:#2e1d14;
+  --violet:#b69cff; --violet-soft:#231b40; --sky:#5cc3f5; --sky-soft:#0f2638; --gold:#f2c14e;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35); color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.65;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-underline-offset:3px}
+::selection{background:#6d5cff;color:#fff}
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:0;line-height:1.15;margin:0}
+h2{font-size:clamp(26px,3.2vw,38px);font-variation-settings:"opsz" 96}
+h3{font-size:19px}
+p{margin:0 0 1em}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.read{max-width:760px}
+sub,sup{line-height:0}
+
+/* progress + nav */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--spectrum);z-index:60}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+nav.top.solid{background:rgba(6,10,23,.78);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom-color:rgba(255,255,255,.08)}
+nav.top .in{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--display);font-weight:600;font-size:17px;white-space:nowrap}
+.mark{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:conic-gradient(from 200deg,#6d5cff,#22c7a9,#ffb23f,#ff5e5e,#6d5cff);position:relative}
+.mark::after{content:"AI";position:absolute;inset:2px;border-radius:7px;background:#060a17;display:grid;place-items:center;font-size:13.5px;color:#fff;font-family:var(--display)}
+.links{display:flex;gap:4px;margin-left:auto;margin-right:auto}
+.links a{font-size:15px!important}
+.links a{color:#c4cce2;text-decoration:none;font-size:16.5px;padding:7px 11px;border-radius:8px;transition:color .2s,background .2s}
+.links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.links a.on{color:#fff;background:rgba(255,255,255,.1)}
+.iconbtn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;cursor:pointer;flex:none}
+.iconbtn:hover{background:rgba(255,255,255,.14)}
+.iconbtn svg{width:18px;height:18px}
+#menuBtn{display:none}
+@media (max-width:1060px){
+  .links{position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;background:rgba(6,10,23,.96);backdrop-filter:blur(14px);padding:8px 20px 18px;transform:translateY(-12px);opacity:0;pointer-events:none;transition:.25s}
+  .links.open{transform:none;opacity:1;pointer-events:auto}
+  .links a{padding:12px 6px;font-size:16.5px;border-bottom:1px solid rgba(255,255,255,.06);border-radius:0}
+  #menuBtn{display:grid;margin-left:8px}
+  #themeBtn{margin-left:auto}
+}
+
+/* hero */
+.hero{position:relative;background:var(--hero);color:var(--hero-ink);overflow:hidden;padding:120px 0 0;isolation:isolate}
+#field{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(700px 500px at 82% 18%,rgba(109,92,255,.32),transparent 70%),radial-gradient(520px 420px at 6% 96%,rgba(34,199,169,.20),transparent 70%),radial-gradient(480px 380px at 58% 110%,rgba(255,120,70,.16),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center;min-height:560px}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#9fb0ff;display:flex;align-items:flex-start;gap:10px}
+.eyebrow .dot{flex:none;margin-top:5px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#4fe0a6;box-shadow:0 0 0 4px rgba(79,224,166,.18);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(79,224,166,0)}}
+.hero h1{font-size:clamp(32px,3.6vw,50px);font-weight:700;letter-spacing:-.01em;margin:18px 0 12px;line-height:1}
+.hero h1 .grad{background:linear-gradient(100deg,#ffffff 30%,#b9c3ff 55%,#7ee6c9 80%,#ffd39a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(16px,1.6vw,19px);color:#dfe5f6;margin:0 0 18px;font-family:var(--display);font-weight:400;font-style:italic}
+.lede{color:var(--hero-muted);max-width:600px;font-size:17px}
+.typer{font-family:var(--mono);font-size:15.5px;font-style:italic;color:#e8ecff;margin:22px 0 26px;min-height:26px}
+.typer .caret{display:inline-block;width:9px;height:18px;background:#7ee6c9;vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.typer .k{color:#8d97b8}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{font-family:var(--sans);font-size:16px;font-weight:600;border-radius:12px;padding:12px 20px;text-decoration:none;display:inline-flex;align-items:center;gap:9px;cursor:pointer;border:1px solid rgba(255,255,255,.22);color:#fff;background:rgba(255,255,255,.04);transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.1)}
+.btn.primary{background:#fff;color:#0a1026;border-color:#fff;box-shadow:0 8px 30px rgba(140,150,255,.35)}
+.btn.primary:hover{box-shadow:0 12px 38px rgba(140,150,255,.5)}
+.btn svg{width:17px;height:17px}
+.social{display:flex;gap:10px;margin-top:26px}
+.social a{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);color:#dfe5f6;text-decoration:none;font-weight:700;font-size:14.5px;transition:.2s;background:rgba(255,255,255,.03)}
+.social a:hover{border-color:#fff;color:#fff;transform:translateY(-2px);background:rgba(255,255,255,.1)}
+.social svg{width:19px;height:19px}
+
+.portrait{position:relative;justify-self:center;width:min(360px,72vw);aspect-ratio:1;margin-bottom:150px}
+.portrait .ring{position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(from 0deg,#6d5cff,#3a8bff,#22c7a9,#b9d935,#ffb23f,#ff5e5e,#6d5cff);animation:spin 14s linear infinite;filter:blur(.3px)}
+.portrait .ring::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--hero)}
+.portrait .glow{position:absolute;inset:-40px;border-radius:50%;background:conic-gradient(from 0deg,#6d5cff,#22c7a9,#ffb23f,#ff5e5e,#6d5cff);filter:blur(50px);opacity:.35;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;object-position:50% 30%}
+.orbit{position:absolute;inset:-34px;border-radius:50%;border:1px dashed rgba(255,255,255,.18);animation:spin 30s linear infinite reverse}
+.orbit i{position:absolute;width:12px;height:12px;border-radius:50%;top:50%;left:-6px;margin-top:-6px;background:#7ee6c9;box-shadow:0 0 16px #7ee6c9}
+.orbit i:nth-child(2){left:auto;right:-6px;background:#ffb23f;box-shadow:0 0 16px #ffb23f}
+.badge{position:absolute;background:rgba(10,16,38,.82);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);border-radius:12px;padding:9px 13px;font-size:13.5px;color:#e6ebff;display:flex;gap:9px;align-items:center;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.badge b{font-family:var(--display);font-size:15.5px}
+.badge.b1{left:-34px;bottom:34px}
+.badge.b2{right:-30px;top:30px}
+.badge .sw{width:10px;height:10px;border-radius:3px}
+.loc{text-align:center;color:#8d97b8;font-size:13px;margin-top:40px;font-family:var(--mono)}
+
+.facts{margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.1);position:relative}
+.facts::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--spectrum);opacity:.8}
+.facts div{padding:22px 22px 26px;border-right:1px solid rgba(255,255,255,.08)}
+.facts div:last-child{border-right:0}
+.facts dt{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8592b6;margin-bottom:6px}
+.facts dd{margin:0;color:#eef2fc;font-size:17px;line-height:1.45}
+.spectrum-edge{height:6px;background:var(--spectrum)}
+@media (max-width:900px){
+  .hero{padding-top:100px}
+  .hero-grid{grid-template-columns:1fr;gap:60px}
+  .portrait{order:-1;width:min(260px,66vw);margin:20px auto 40px}
+  .hero-grid{min-height:0}
+  .badge.b1{left:-20px;bottom:6px}.badge.b2{right:-20px;top:6px}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div:nth-child(2){border-right:0}
+  .facts div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.08)}
+}
+
+.statement{background:var(--plate);border-bottom:1px solid var(--line);padding:70px 0;text-align:center}
+.statement p{font-family:var(--display);font-size:clamp(22px,2.6vw,32px);line-height:1.3;max-width:980px;margin:0 auto 14px}
+.statement em{background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+.statement span{color:var(--muted);font-size:15px;font-style:italic}
+/* sections */
+section{padding:110px 0;position:relative}
+section.band{background:var(--band)}
+.kicker{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:14.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.kicker::after{content:"";height:1px;width:60px;background:currentColor;opacity:.5}
+.sec-head{margin-bottom:40px}
+.sec-head p.sub{font-size:19px;color:var(--muted);max-width:760px;margin-top:18px;line-height:1.6}
+.lead{font-size:18.5px}
+.muted{color:var(--muted)}
+
+.card{background:var(--plate);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s,border-color .3s}
+.card.hover:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media (max-width:980px){.grid3,.grid4{grid-template-columns:1fr 1fr}}
+@media (max-width:680px){.stage .hint{display:none}.grid2,.grid3,.grid4{grid-template-columns:1fr}section{padding:80px 0}.wrap{padding:0 20px}}
+
+/* figures */
+figure.plate{margin:46px 0 0;background:var(--plate);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+figure.plate .fhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+figure.plate .fhead b{font-family:var(--display);font-size:19px;font-weight:600}
+.tag{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:3px 9px;border-radius:99px;white-space:nowrap}
+figcaption{color:var(--muted);font-size:16.5px;line-height:1.65;margin-top:18px;max-width:900px}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll-x > svg{min-width:720px}
+figure svg{width:100%;height:auto;display:block}
+
+/* bridge diagram */
+.bridge{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch;margin-top:10px}
+.pillar{border-radius:18px;padding:30px;border:1px solid var(--line);background:var(--plate);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.pillar::before{content:"";position:absolute;top:0;left:0;right:0;height:4px}
+.pillar.exp::before{background:linear-gradient(90deg,#22c7a9,#3a8bff)}
+.pillar.th::before{background:linear-gradient(90deg,#6d5cff,#ff5e5e)}
+.pillar .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px}
+.pillar.exp .ic{background:var(--emit-soft);color:var(--emit)}
+.pillar.th .ic{background:var(--violet-soft);color:var(--violet)}
+.pillar h3{margin-bottom:8px}
+.pillar ul{margin:14px 0 0;padding:0;list-style:none}
+.pillar li{padding:7px 0 7px 26px;position:relative;font-size:16px;border-top:1px dashed var(--line)}
+.pillar li::before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:2px;transform:rotate(45deg)}
+.pillar.exp li::before{background:var(--emit)}
+.pillar.th li::before{background:var(--violet)}
+.meet{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 18px;min-width:190px}
+.meet .core{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;text-align:center;position:relative;background:var(--plate);border:1px solid var(--line);box-shadow:var(--shadow)}
+.meet .core::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(#22c7a9,#3a8bff,#6d5cff,#ff5e5e,#ffb23f,#22c7a9);z-index:-1;animation:spin 10s linear infinite}
+.meet .core span{font-family:var(--display);font-size:28px;font-weight:600;line-height:1.1}
+.meet .core small{display:block;font-size:12.5px;color:var(--muted);font-family:var(--mono);margin-top:4px}
+.meet .arrows{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:12px 0;text-align:center}
+@media (max-width:900px){.bridge{grid-template-columns:1fr}.meet{padding:26px 0}}
+
+/* project card */
+.project{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:start}
+@media (max-width:900px){.project{grid-template-columns:1fr}}
+.goals{counter-reset:g;list-style:none;margin:0;padding:0}
+.goals li{counter-increment:g;padding:16px 0 16px 56px;position:relative;border-bottom:1px solid var(--line)}
+.goals li:last-child{border-bottom:0}
+.goals li::before{content:counter(g,decimal-leading-zero);position:absolute;left:0;top:14px;font-family:var(--mono);font-size:13.5px;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.goals b{display:block;font-size:16.5px}
+.goals span{color:var(--muted);font-size:15.5px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:var(--plate);margin:0 6px 8px 0;white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+/* computational */
+.comp-hero{position:relative;background:linear-gradient(180deg,var(--band),var(--bg))}
+.pipeline{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:30px;position:relative}
+.pipeline::before{content:"";position:absolute;top:27px;left:8%;right:8%;height:2px;background:var(--spectrum);opacity:.6}
+.step{text-align:center;padding:0 10px;position:relative}
+.step .n{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--plate);border:2px solid var(--line);font-family:var(--mono);font-size:14.5px;position:relative;z-index:1;transition:.3s}
+.step:hover .n{border-color:var(--accent);transform:scale(1.08)}
+.step b{display:block;font-size:15.5px;line-height:1.35;margin-bottom:6px}
+.step span{font-size:14px;color:var(--muted);line-height:1.5;display:block}
+@media (max-width:980px){.pipeline{grid-template-columns:repeat(3,1fr);row-gap:30px}.pipeline::before{display:none}}
+@media (max-width:560px){.pipeline{grid-template-columns:1fr 1fr}}
+
+.viewer{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:stretch}
+@media (max-width:980px){.viewer{grid-template-columns:1fr}}
+.stage{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#141d3a,#060a17 75%);min-height:380px;cursor:grab;touch-action:none}
+.stage:active{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage .hint{position:absolute;left:14px;top:12px;font-family:var(--mono);font-size:11.5px;color:#8d97b8}
+.stage .legend{position:absolute;right:14px;top:12px;font-size:12.5px;color:#cfd6ee;display:flex;flex-direction:column;gap:5px;align-items:flex-end;font-family:var(--mono)}
+.stage .legend span{display:flex;align-items:center;gap:6px}
+.stage .legend i{width:11px;height:11px;border-radius:50%}
+.seg{display:inline-flex;background:var(--band);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--muted);padding:7px 13px;border-radius:8px;cursor:pointer;font-weight:500}
+.seg button.on{background:var(--plate);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.panel-note{font-size:15px;color:var(--muted);margin-top:14px;min-height:72px}
+.panel-note b{color:var(--ink)}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.readout div{background:var(--band);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.readout small{display:block;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.readout b{font-family:var(--display);font-size:20px}
+
+.tddft-ctrl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-bottom:12px}
+.ctl{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--muted)}
+input[type=range]{accent-color:var(--accent);width:150px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:12px}
+.tbl th{text-align:left;font-family:var(--mono);font-weight:400;font-size:12.5px;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tbl tr.ct td{background:var(--ct-soft)}
+.tbl tr:hover td{background:var(--accent-soft)}
+.pill{font-size:12px;padding:2px 8px;border-radius:99px;font-weight:600;white-space:nowrap}
+.pill.loc-a{background:var(--sky-soft);color:var(--sky)}
+.pill.loc-d{background:var(--emit-soft);color:var(--emit)}
+.pill.ctp{background:var(--ct-soft);color:var(--ct)}
+
+.eqs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:8px}
+@media (max-width:760px){.eqs{grid-template-columns:1fr}}
+.eq{background:var(--plate);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.eq .f{font-family:var(--sans);font-size:17px;margin:8px 0 10px;white-space:nowrap;overflow-x:auto;padding:4px 0}
+.eq .f .mat,.eq .f .vec{vertical-align:middle;margin:0 3px}
+.mat{display:inline-grid;grid-template-columns:auto auto;gap:0 12px;padding:2px 8px;border-left:1.6px solid var(--ink);border-right:1.6px solid var(--ink);border-radius:6px;font-size:15.5px;line-height:1.35;text-align:center}
+.vec{display:inline-grid;padding:2px 7px;border-left:1.6px solid var(--ink);border-right:1.6px solid var(--ink);border-radius:6px;font-size:15.5px;line-height:1.35;text-align:center}
+.eq small{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.eq p{font-size:15px;color:var(--muted);margin:0}
+
+.compare{width:100%;border-collapse:separate;border-spacing:0;margin-top:10px;background:var(--plate);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15.5px}
+.compare th,.compare td{padding:14px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.compare tr:last-child td{border-bottom:0}
+.compare thead th{background:var(--band);font-family:var(--mono);font-weight:400;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+.compare thead th:nth-child(2){color:var(--emit)}
+.compare thead th:nth-child(3){color:var(--violet)}
+.compare td:first-child{font-weight:600;font-family:var(--display);font-size:16px;white-space:nowrap}
+
+/* key quantities */
+.qty{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px}
+@media (max-width:900px){.qty{grid-template-columns:1fr 1fr}}
+.qty div{background:var(--plate);border:1px solid var(--line);border-radius:12px;padding:16px}
+.qty b{font-family:var(--display);font-size:28px;font-style:italic;display:block;margin-bottom:4px}
+.qty span{font-size:14px;color:var(--muted);line-height:1.5;display:block}
+.kin{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}
+@media (max-width:860px){.kin{grid-template-columns:1fr}}
+.kin dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:15.5px}
+.kin dt{color:var(--muted)}
+.kin dd{margin:0;font-family:var(--sans);font-size:16px}
+
+/* methods */
+.mcard .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;font-family:var(--display);font-weight:700;font-size:16px}
+.mcard h3{font-size:19px}
+.mcard .s{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:4px 0 10px}
+.mcard p{font-size:15.5px;color:var(--muted);margin:0}
+.liptay-ctrl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0 8px}
+@media (max-width:760px){.liptay-ctrl{grid-template-columns:1fr}}
+.liptay-ctrl label{font-size:14.5px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.liptay-ctrl label span b{color:var(--ink);font-variant-numeric:tabular-nums}
+.liptay-ctrl input{width:100%}
+.formula{font-family:var(--sans);font-size:17px;text-align:center;padding:12px;background:var(--band);border-radius:10px;margin-top:10px;overflow-x:auto;white-space:nowrap}
+
+/* interests */
+.icard{position:relative;overflow:hidden}
+.icard .scale{font-family:var(--mono);font-size:13.5px;color:var(--accent);margin-bottom:10px}
+.icard h3{margin-bottom:10px}
+.icard p{color:var(--muted);font-size:15.5px;margin:0}
+.icard .bar{position:absolute;left:0;top:0;bottom:0;width:4px}
+.phd{margin-top:40px;border-radius:20px;padding:40px;background:var(--hero);color:var(--hero-ink);position:relative;overflow:hidden}
+.phd::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 300px at 100% 0%,rgba(109,92,255,.35),transparent 70%),radial-gradient(400px 300px at 0% 100%,rgba(34,199,169,.2),transparent 70%);pointer-events:none}
+.phd > *{position:relative}
+.phd h3{font-size:28px;margin-bottom:14px}
+.phd p{color:#c3cbe2}
+.phd .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+@media (max-width:860px){.phd .cols{grid-template-columns:1fr}.phd{padding:28px}}
+.phd .cols div{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px;background:rgba(255,255,255,.03)}
+.phd .cols small{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:#9fb0ff;display:block;margin-bottom:8px}
+.phd .cols p{margin:0;font-size:15.5px;color:#e3e8f6}
+
+/* timeline */
+.tl{position:relative;margin-left:8px}
+.tl::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,#6d5cff,#22c7a9,#ffb23f)}
+.tli{position:relative;padding:0 0 40px 40px}
+.tli::before{content:"";position:absolute;left:-7px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tli.now::before{border-color:#22c7a9;box-shadow:0 0 0 6px color-mix(in srgb,#22c7a9 25%,transparent)}
+.tli .when{font-family:var(--mono);font-size:13.5px;color:var(--accent);margin-bottom:6px}
+.tli h3{font-size:22px;margin-bottom:4px}
+.tli .where{color:var(--muted);margin-bottom:10px}
+.tli ul{margin:0;padding-left:18px;font-size:16px}
+.tli li{margin:3px 0}
+
+/* publications */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:36px}
+.stat{background:var(--plate);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow)}
+.stat b{font-family:var(--display);font-size:52px;line-height:1;display:block;background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:15px}
+@media (max-width:640px){.stats{grid-template-columns:1fr}}
+.filters{margin-bottom:22px}
+.pub{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.pub .yr{font-family:var(--mono);font-size:14.5px;color:var(--muted);padding-top:3px}
+.pub .t{font-family:var(--display);font-size:19px;font-weight:500;line-height:1.4;margin-bottom:6px}
+.pub .a{font-size:15px;color:var(--muted)}
+.pub .a u{text-decoration:none;color:var(--ink);font-weight:600;border-bottom:2px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.pub .v{font-size:15px;margin-top:4px;font-style:italic}
+.pub .type{display:inline-block;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:6px;margin-top:8px}
+.type.j{background:var(--accent-soft);color:var(--accent)}
+.type.r{background:var(--ct-soft);color:var(--ct)}
+.type.c{background:var(--emit-soft);color:var(--emit)}
+@media (max-width:600px){.pub{grid-template-columns:1fr;gap:4px}}
+.pub[hidden]{display:none}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media (max-width:760px){.skills{grid-template-columns:1fr}}
+.skills h3{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.skills h3 i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.list-clean{list-style:none;padding:0;margin:0}
+.list-clean li{padding:10px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.list-clean li:last-child{border-bottom:0}
+.list-clean b{font-weight:600}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+@media (max-width:900px){.contact{grid-template-columns:1fr}}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){form .row{grid-template-columns:1fr}}
+form label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted);margin-bottom:14px}
+input[type=text],input[type=email],select,textarea{font:inherit;font-size:15.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;transition:border-color .2s,box-shadow .2s;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+textarea{min-height:140px;resize:vertical}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost{color:var(--ink);border-color:var(--line);background:transparent}
+.btn.ghost:hover{background:var(--band)}
+.cinfo dl{margin:0}
+.cinfo dt{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:16px}
+.cinfo dd{margin:3px 0 0;font-size:16.5px}
+.sig{margin-top:22px;padding:18px;border:1px dashed var(--line);border-radius:12px;font-size:14.5px;line-height:1.6}
+.sig .bar{height:3px;background:var(--spectrum);margin:10px 0;border-radius:2px;width:120px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;font-size:14.5px;transition:.3s;z-index:70;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+footer{background:var(--hero);color:#8d97b8;padding:46px 0 40px;font-size:14.5px}
+footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{color:#c4cce2}
+#toTop{position:fixed;right:22px;bottom:22px;z-index:40;opacity:0;pointer-events:none;transition:.3s;background:var(--hero)}
+#toTop.show{opacity:1;pointer-events:auto}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+@media print{nav.top,#progress,#toTop,#field,.stage,.cta,.social{display:none!important}.hero{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav class="top" id="nav" aria-label="Main">
+  <div class="wrap in">
+    <div class="links" id="links">
+      <a href="#research">Research</a>
+      <a href="#computation">DFT / TD-DFT</a>
+      <a href="#photophysics">Photophysics</a>
+      <a href="#methods">Methods</a>
+      <a href="#interests">Interests</a>
+      <a href="#experience">Experience</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button class="iconbtn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span><span>Photophysical Chemistry Laboratory · Muroran Institute of Technology, Japan</span></div>
+        <h1><span class="grad">Md Aminul Islam</span></h1>
+        <p class="role">M.Sc. Researcher &amp; MEXT Scholar · Photophysical and Computational Chemistry</p>
+        <p class="lede">I study how much charge moves inside a molecule when it absorbs light, and where that energy goes next. I measure it with absorption, fluorescence, <strong style="color:#fff">electroabsorption</strong> and <strong style="color:#fff">Stark fluorescence</strong> spectroscopy, and I explain it with <strong style="color:#fff">DFT and TD-DFT</strong> calculations of the excited states.</p>
+        <div class="typer" aria-live="off"><span class="k">now&nbsp;studying ›</span> <span id="typed">BOPHY–BODIPY dyad</span><span class="caret"></span></div>
+        <div class="cta">
+          <a class="btn primary" href="#research">Explore my research
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" href="#computation">DFT / TD-DFT</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+        <div class="social">
+          <a href="https://scholar.google.com/citations?user=Xc_8dxcAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.5 9.6V16c0 2.2 2.9 4 6.5 4s6.5-1.8 6.5-4v-3.4L12 16.2l-6.5-3.6z"/></svg></a>
+          <a href="https://www.researchgate.net/profile/Md-Islam-2297" target="_blank" rel="noopener" aria-label="ResearchGate" title="ResearchGate"><span style="font-family:var(--sans);font-weight:800;font-size:14px;letter-spacing:-.02em">R<sup style="font-size:9px;vertical-align:5px">G</sup></span></a>
+          <a href="https://www.linkedin.com/in/md-aminul-islam-40bb31438/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+          <a href="mailto:aminul.ac@yahoo.com" aria-label="Email" title="aminul.ac@yahoo.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <div class="portrait">
+          <div class="glow"></div>
+          <div class="ring"></div>
+          <img src="aminul.jpg" alt="Portrait of Md Aminul Islam on the Muroran Institute of Technology campus" width="720" height="720">
+        </div>
+      </div>
+    </div>
+
+    <dl class="facts">
+      <div><dt>Position</dt><dd>M.Sc. Graduate Research Student, since Oct 2026</dd></div>
+      <div><dt>Scholarship</dt><dd>MEXT, Japanese Government, 2026</dd></div>
+      <div><dt>Research focus</dt><dd>Charge-transfer states of luminescent NFAs</dd></div>
+      <div><dt>Toolkit</dt><dd>EA · Stark fluorescence · UV–Vis · PL · DFT · TD-DFT</dd></div>
+    </dl>
+  </div>
+  <div class="spectrum-edge"></div>
+</header>
+<div class="statement"><div class="wrap"><p>How much charge moves when a molecule absorbs light, <em>and where does that energy go next?</em></p><span>The question behind my research, answered with electric-field spectroscopy and excited-state theory.</span></div></div>
+
+<main>
+<!-- ============ RESEARCH ============ -->
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">01 · Research</div>
+      <h2>Charge-transfer states of luminescent<br>non-fullerene acceptors</h2>
+      <p class="sub">Organic solar cells are low-cost, flexible alternatives to silicon, and the step that decides their efficiency is the charge-transfer (CT) state. I combine field-modulated spectroscopy with quantum-chemical calculations to find out which excited states carry charge-transfer character, and how strongly.</p>
+    </div>
+
+    <div class="bridge rv">
+      <div class="pillar exp">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 18c3 0 3-12 6-12s3 12 6 12 3-8 6-8"/><path d="M2 21h20"/></svg></div>
+        <h3>Experiment</h3>
+        <p class="muted" style="font-size:15.5px;margin:0">Measure how the spectrum of a molecule responds to light and to an applied electric field.</p>
+        <ul>
+          <li>UV–Vis absorption &amp; fluorescence, solution and film</li>
+          <li>Electroabsorption (EA) spectroscopy</li>
+          <li>Stark fluorescence (SF) spectroscopy</li>
+          <li>Liptay analysis → Δμ and Δα</li>
+        </ul>
+      </div>
+      <div class="meet">
+        <div class="arrows">measured ⟶</div>
+        <div class="core"><div><span>Δμ</span><small>CT character</small></div></div>
+        <div class="arrows">⟵ computed</div>
+      </div>
+      <div class="pillar th">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></div>
+        <h3>Theory</h3>
+        <p class="muted" style="font-size:15.5px;margin:0">Compute the excited states behind each band and see where the electron and hole go.</p>
+        <ul>
+          <li>DFT ground-state geometry &amp; frontier orbitals</li>
+          <li>TD-DFT excitation energies &amp; oscillator strengths</li>
+          <li>Natural transition orbitals, hole–electron analysis</li>
+          <li>Excited-state dipole moments → computed Δμ</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="project rv" style="margin-top:70px">
+      <div class="read">
+        <h3 style="font-size:28px;margin-bottom:16px">Current study: a BOPHY–BODIPY dyad</h3>
+        <p class="lead">My M.Sc. research investigates the excited-state electronic structure and photophysics of luminescent molecules as non-fullerene acceptors (NFAs), focusing on their CT states.</p>
+        <p>I measure absorption and fluorescence in solution and film, and use electroabsorption and Stark fluorescence spectroscopy to determine the change in dipole moment (Δμ) and polarizability (Δα) on photoexcitation, together with how the excited states relax by energy or charge transfer. DFT and TD-DFT calculations assign the observed transitions and give an independent, computed picture of how the charge redistributes.</p>
+        <div style="margin-top:18px">
+          <span class="chip"><i style="background:var(--emit)"></i>Energy transfer</span>
+          <span class="chip"><i style="background:var(--ct)"></i>Charge transfer</span>
+          <span class="chip"><i style="background:var(--accent)"></i>Electroabsorption</span>
+          <span class="chip"><i style="background:var(--violet)"></i>TD-DFT</span>
+        </div>
+      </div>
+      <div class="card">
+        <ol class="goals">
+          <li><b>Characterise the bands</b><span>Absorption, emission, quantum yield and Stokes shift in solution and thin film.</span></li>
+          <li><b>Measure Δμ and Δα</b><span>Electroabsorption for the Franck–Condon state, Stark fluorescence for the relaxed emitting state.</span></li>
+          <li><b>Compute the excited states</b><span>DFT/TD-DFT orbitals, transition character and excited-state dipole moments.</span></li>
+          <li><b>Decide the pathway</b><span>Energy transfer or charge transfer between the two chromophores, and at what rate.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <figure class="plate rv">
+      <div class="fhead"><b>Figure 1. How an organic solar cell turns light into charge</b><span class="tag">schematic</span></div>
+      <div class="scroll-x"><svg viewBox="0 0 1000 470" role="img" aria-label="Three-panel schematic: organic solar cell layers, donor and acceptor energy levels with electron and hole transfer, and the sequence of excited states from exciton to charge-transfer state to free charges">
+        <defs>
+          <radialGradient id="f1sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd84d"/><stop offset=".55" stop-color="#ffb627" stop-opacity=".55"/><stop offset="1" stop-color="#ffb627" stop-opacity="0"/></radialGradient>
+          <linearGradient id="f1ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc83d"/><stop offset="1" stop-color="#ffc83d" stop-opacity=".1"/></linearGradient>
+          <linearGradient id="f1don" x1="0" x2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#c2551f"/></linearGradient>
+          <linearGradient id="f1acc" x1="0" x2="1"><stop offset="0" stop-color="#5b86ff"/><stop offset="1" stop-color="#2343c4"/></linearGradient>
+          <linearGradient id="f1pa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent-soft)"/><stop offset="1" style="stop-color:var(--plate)"/></linearGradient>
+          <filter id="f1glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+          <marker id="f1a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f5bff"/></marker>
+          <marker id="f1o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d9622a"/></marker>
+          <marker id="f1g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#14a06d"/></marker>
+          <marker id="f1m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a94a8"/></marker>
+          <marker id="f1y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f2a516"/></marker>
+        </defs>
+        <g font-family="Times New Roman, Times, serif" font-size="15" fill="var(--ink)">
+          <!-- panel backgrounds -->
+          <rect x="10" y="10" width="310" height="450" rx="10" fill="url(#f1pa)" stroke="var(--line)"/>
+          <rect x="335" y="10" width="355" height="450" rx="10" fill="url(#f1pa)" stroke="var(--line)"/>
+          <rect x="705" y="10" width="285" height="450" rx="10" fill="url(#f1pa)" stroke="var(--line)"/>
+          <text x="28" y="40" font-weight="700" font-size="17">(a) Device</text>
+          <text x="353" y="40" font-weight="700" font-size="17">(b) Energy levels</text>
+          <text x="723" y="40" font-weight="700" font-size="17">(c) Excited states</text>
+
+          <!-- (a) device -->
+          <circle cx="250" cy="70" r="30" fill="url(#f1sun)"/>
+          <circle cx="250" cy="70" r="12" fill="#ffd84d"/>
+          <g stroke="url(#f1ray)" stroke-width="3" stroke-linecap="round">
+            <path d="M120 58 V118"/><path d="M160 58 V118"/><path d="M200 58 V118"/>
+          </g>
+          <g fill="#f2a516"><path d="M114 112 L120 122 L126 112z"/><path d="M154 112 L160 122 L166 112z"/><path d="M194 112 L200 122 L206 112z"/></g>
+          <text x="250" y="118" text-anchor="middle" font-size="13" font-style="italic" fill="var(--muted)">sunlight</text>
+
+          <rect x="70" y="126" width="200" height="22" fill="#e4eef8" stroke="#c4d3e6"/><text x="170" y="142" text-anchor="middle" font-size="13" fill="#1b2433">Glass</text>
+          <rect x="70" y="148" width="200" height="20" fill="#a9bde4"/><text x="170" y="163" text-anchor="middle" font-size="13" fill="#1b2433">ITO (anode)</text>
+          <rect x="70" y="168" width="200" height="18" fill="#bfe6d2"/><text x="170" y="181" text-anchor="middle" font-size="12" fill="#1b2433">hole-transport layer</text>
+          <rect x="70" y="186" width="200" height="104" fill="#d4e0ff"/>
+          <g fill="#f7c09f" stroke="#e08a58" stroke-width="1">
+            <path d="M70 196 C95 188,115 214,100 232 C88 248,108 268,90 286 L70 286z"/>
+            <path d="M128 186 C150 200,140 222,160 236 C176 248,150 270,172 290 L134 290 C142 268,118 252,124 232 C130 214,112 198,128 186z"/>
+            <path d="M196 186 L224 186 C214 204,236 216,226 236 C218 254,240 266,232 290 L206 290 C214 268,194 254,204 236 C212 218,190 204,196 186z"/>
+            <path d="M270 210 C254 222,262 246,250 262 C244 272,258 282,270 286z"/>
+          </g>
+          <!-- exciton split arrows in blend -->
+          <circle cx="124" cy="236" r="5" fill="#2f5bff"/><circle cx="124" cy="236" r="10" fill="#2f5bff" opacity=".25" filter="url(#f1glow)"/>
+          <path d="M124 243 V276" stroke="#2f5bff" stroke-width="2" marker-end="url(#f1a)"/>
+          <circle cx="146" cy="236" r="5" fill="none" stroke="#d9622a" stroke-width="2"/>
+          <path d="M146 229 V196" stroke="#d9622a" stroke-width="2" marker-end="url(#f1o)"/>
+          <text x="114" y="262" text-anchor="end" font-size="13" fill="#2f5bff" font-weight="700">e⁻</text>
+          <text x="156" y="214" font-size="13" fill="#d9622a" font-weight="700">h⁺</text>
+          <rect x="70" y="290" width="200" height="18" fill="#e3dcf7"/><text x="170" y="303" text-anchor="middle" font-size="12" fill="#1b2433">electron-transport layer</text>
+          <rect x="70" y="308" width="200" height="28" fill="#8e98aa"/><text x="170" y="327" text-anchor="middle" font-size="13" fill="#ffffff">metal electrode (cathode)</text>
+          <!-- labels for blend -->
+          <rect x="196" y="244" width="66" height="34" rx="4" fill="#ffffff" opacity=".85"/>
+          <text x="229" y="258" text-anchor="middle" font-size="12" fill="#c2551f" font-weight="700">donor</text>
+          <text x="229" y="273" text-anchor="middle" font-size="12" fill="#2343c4" font-weight="700">acceptor</text>
+          <!-- external circuit -->
+          <path d="M70 322 H44 V158 H70" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+          <path d="M44 270 l-6 6 l12 8 l-12 8 l12 8 l-12 8 l6 6" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+          <text x="34" y="226" text-anchor="middle" font-size="12" fill="var(--muted)" transform="rotate(-90 34 226)">external load</text>
+          <text x="165" y="370" text-anchor="middle" font-size="14" fill="var(--muted)">Excitons split at donor–acceptor</text>
+          <text x="165" y="388" text-anchor="middle" font-size="14" fill="var(--muted)">interfaces in the blended layer.</text>
+          <text x="165" y="414" text-anchor="middle" font-size="14" fill="var(--muted)">Holes travel to the anode,</text>
+          <text x="165" y="432" text-anchor="middle" font-size="14" fill="var(--muted)">electrons to the cathode.</text>
+
+          <!-- (b) energy levels -->
+          <path d="M362 440 V70" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#f1m)"/>
+          <text x="372" y="78" font-style="italic" fill="var(--muted)">E</text>
+          <text x="440" y="100" text-anchor="middle" font-weight="700" fill="#c2551f">Donor</text>
+          <text x="570" y="100" text-anchor="middle" font-weight="700" fill="#2343c4">Acceptor (NFA)</text>
+          <rect x="400" y="125" width="80" height="10" rx="5" fill="url(#f1don)"/><text x="440" y="119" text-anchor="middle" font-size="12" fill="var(--muted)">LUMO</text>
+          <rect x="400" y="325" width="80" height="10" rx="5" fill="url(#f1don)"/><text x="440" y="352" text-anchor="middle" font-size="12" fill="var(--muted)">HOMO</text>
+          <rect x="530" y="180" width="80" height="10" rx="5" fill="url(#f1acc)"/><text x="570" y="174" text-anchor="middle" font-size="12" fill="var(--muted)">LUMO</text>
+          <rect x="530" y="375" width="80" height="10" rx="5" fill="url(#f1acc)"/><text x="570" y="402" text-anchor="middle" font-size="12" fill="var(--muted)">HOMO</text>
+          <!-- channel I -->
+          <path d="M418 322 V140" stroke="#f2a516" stroke-width="2.4" marker-end="url(#f1y)"/>
+          <text x="410" y="240" text-anchor="end" font-style="italic" fill="#c98a10">hν</text>
+          <circle cx="418" cy="130" r="5" fill="#2f5bff"/>
+          <path d="M482 132 C505 135,515 160,528 180" fill="none" stroke="#2f5bff" stroke-width="2.4" marker-end="url(#f1a)"/>
+          <text x="505" y="148" font-size="13" fill="#2f5bff">e⁻ transfer</text>
+          <circle cx="562" cy="185" r="5" fill="#2f5bff"/><circle cx="562" cy="185" r="11" fill="#2f5bff" opacity=".3" filter="url(#f1glow)"/>
+          <text x="440" y="272" text-anchor="middle" font-size="13" font-weight="700" fill="#c98a10">I</text>
+          <!-- channel II -->
+          <path d="M592 372 V196" stroke="#f2a516" stroke-width="2.4" marker-end="url(#f1y)"/>
+          <text x="600" y="290" font-style="italic" fill="#c98a10">hν</text>
+          <circle cx="592" cy="380" r="5" fill="none" stroke="#d9622a" stroke-width="2"/>
+          <path d="M528 378 C510 372,498 352,484 336" fill="none" stroke="#d9622a" stroke-width="2.4" marker-end="url(#f1o)"/>
+          <text x="500" y="378" text-anchor="end" font-size="13" fill="#d9622a">h⁺ transfer</text>
+          <circle cx="452" cy="330" r="5" fill="none" stroke="#d9622a" stroke-width="2"/><circle cx="452" cy="330" r="11" fill="#d9622a" opacity=".25" filter="url(#f1glow)"/>
+          <text x="570" y="290" text-anchor="middle" font-size="13" font-weight="700" fill="#c98a10">II</text>
+          <!-- offsets -->
+          <path d="M480 130 H640 M610 185 H640" stroke="var(--muted)" stroke-dasharray="3 3"/>
+          <path d="M636 132 V183" stroke="var(--muted)" stroke-width="1.4"/>
+          <text x="645" y="162" font-size="13" fill="var(--muted)">ΔE<tspan font-size="10" dy="3">L</tspan></text>
+          <path d="M480 330 H640 M610 380 H640" stroke="var(--muted)" stroke-dasharray="3 3"/>
+          <path d="M636 332 V378" stroke="var(--muted)" stroke-width="1.4"/>
+          <text x="645" y="360" font-size="13" fill="var(--muted)">ΔE<tspan font-size="10" dy="3">H</tspan></text>
+          <text x="512" y="432" text-anchor="middle" font-size="14" fill="var(--muted)">I: donor excited → electron transfer</text>
+          <text x="512" y="450" text-anchor="middle" font-size="14" fill="var(--muted)">II: acceptor excited → hole transfer</text>
+
+          <!-- (c) states -->
+          <ellipse cx="795" cy="240" rx="70" ry="14" fill="#d9622a" opacity=".22" filter="url(#f1glow)"/>
+          <line x1="730" y1="120" x2="860" y2="120" stroke="#2f5bff" stroke-width="5" stroke-linecap="round"/>
+          <text x="868" y="125" font-size="14">S₁ (D* or A*)</text>
+          <line x1="800" y1="190" x2="860" y2="190" stroke="#14a06d" stroke-width="5" stroke-linecap="round"/>
+          <text x="868" y="187" font-size="14">free charges</text>
+          <text x="868" y="203" font-size="12" fill="var(--muted)">(e⁻ + h⁺)</text>
+          <line x1="730" y1="240" x2="860" y2="240" stroke="#d9622a" stroke-width="5" stroke-linecap="round"/>
+          <text x="868" y="245" font-size="14" font-weight="700" fill="#d9622a">CT (D⁺···A⁻)</text>
+          <line x1="730" y1="415" x2="860" y2="415" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+          <text x="868" y="420" font-size="14">S₀</text>
+          <path d="M745 410 V128" stroke="#f2a516" stroke-width="2.4" marker-end="url(#f1y)"/>
+          <text x="740" y="300" text-anchor="end" font-size="13" fill="#c98a10" font-style="italic">hν</text>
+          <path d="M770 124 V232" stroke="#d9622a" stroke-width="2.4" marker-end="url(#f1o)"/>
+          <text x="776" y="170" font-size="13" fill="#d9622a">k<tspan font-size="10" dy="3">CT</tspan></text>
+          <path d="M842 236 V198" stroke="#14a06d" stroke-width="2.4" marker-end="url(#f1g)"/>
+          <text x="836" y="224" text-anchor="end" font-size="13" fill="#14a06d">k<tspan font-size="10" dy="3">CS</tspan></text>
+          <path d="M805 246 V406" stroke="#8a94a8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#f1m)"/>
+          <text x="811" y="330" font-size="13" fill="var(--muted)">recombination</text>
+          <text x="811" y="346" font-size="13" fill="var(--muted)">(energy loss)</text>
+          <text x="847" y="452" text-anchor="middle" font-size="14" fill="var(--muted)">Dissociation (k<tspan font-size="10" dy="3">CS</tspan><tspan dy="-3">) gives current</tspan></text>
+        </g>
+      </svg></div>
+      <figcaption>(a) In a bulk-heterojunction solar cell, donor and acceptor are blended into one active layer between two electrodes. (b) Light absorbed by the donor (I) or the NFA (II) creates an exciton; the energy offsets ΔE<sub>L</sub> and ΔE<sub>H</sub> drive electron transfer to the acceptor or hole transfer to the donor. (c) Both routes produce a charge-transfer state, D⁺···A⁻, in which the electron and hole are still bound across the interface. It either dissociates into free charges that generate current or recombines to the ground state. Energy levels are schematic.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ COMPUTATION ============ -->
+<section id="computation" class="band comp-hero">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">02 · Computational chemistry</div>
+      <h2>DFT and TD-DFT: seeing the excited state<br>that the spectrum only hints at</h2>
+      <p class="sub">A spectrum tells me <em>what</em> a molecule does; a calculation helps explain <em>why</em>. I use density functional theory (DFT) for ground-state structures and frontier orbitals, and time-dependent DFT (TD-DFT) for excitation energies, oscillator strengths and excited-state dipole moments. The result is a computed Δμ and a transition-by-transition assignment that I can test against electroabsorption.</p>
+    </div>
+
+    <div class="pipeline rv" aria-label="Computational workflow">
+      <div class="step"><div class="n">01</div><b>Build &amp; conformers</b><span>Starting structures and low-energy conformers</span></div>
+      <div class="step"><div class="n">02</div><b>DFT optimisation</b><span>Ground-state S₀ geometry; frequencies confirm a true minimum</span></div>
+      <div class="step"><div class="n">03</div><b>TD-DFT absorption</b><span>Vertical excitations: E, λ, oscillator strength f, with solvent (PCM)</span></div>
+      <div class="step"><div class="n">04</div><b>S₁ optimisation</b><span>Relaxed excited state for emission energy and Stokes shift</span></div>
+      <div class="step"><div class="n">05</div><b>Analysis</b><span>HOMO/LUMO, NTOs, hole–electron overlap, D<sub>CT</sub>, μ<sub>e</sub> − μ<sub>g</sub></span></div>
+      <div class="step"><div class="n">06</div><b>Compare</b><span>Band positions and Δμ against UV–Vis, EA and SF</span></div>
+    </div>
+
+    <figure class="plate rv">
+      <div class="fhead"><b>Figure 2. Reading a charge-transfer excitation from frontier orbitals</b><span class="tag">interactive · drag to rotate</span></div>
+      <div class="viewer">
+        <div>
+          <div class="stage" id="stage">
+            <canvas id="mol"></canvas>
+            <div class="legend" id="molLegend"></div>
+            <div class="hint">drag to rotate · stylised dyad</div>
+          </div>
+        </div>
+        <div>
+          <div class="seg" id="orbSeg" role="tablist" aria-label="Orbital view">
+            <button class="on" data-m="geo">Structure</button>
+            <button data-m="homo">HOMO</button>
+            <button data-m="lumo">LUMO</button>
+            <button data-m="drho">Δρ (S₁ − S₀)</button>
+          </div>
+          <p class="panel-note" id="orbNote"></p>
+          <div class="readout">
+            <div><small>Overlap Λ</small><b id="roL">—</b></div>
+            <div><small>D<sub>CT</sub></small><b id="roD">—</b></div>
+            <div><small>Δμ (calc.)</small><b id="roM">—</b></div>
+          </div>
+          <p class="muted" style="font-size:15px;margin-top:14px">In a donor–acceptor molecule, a HOMO on one unit and a LUMO on the other mean the HOMO→LUMO excitation moves an electron across the molecule. The density difference Δρ shows where it leaves (hole) and arrives (electron). The distance between their centroids, D<sub>CT</sub>, gives the computed dipole change, Δμ ≈ e·D<sub>CT</sub>, which is the same quantity electroabsorption measures.</p>
+        </div>
+      </div>
+      <figcaption>A stylised donor–linker–acceptor dyad, drawn to show how calculations are read. The orbital shapes and the values in the read-out are illustrative, not computed results for a specific molecule. Phases are shown in indigo and amber; in the Δρ view, red marks where electron density is lost and cyan where it is gained.</figcaption>
+    </figure>
+
+    <figure class="plate rv">
+      <div class="fhead"><b>Figure 3. From TD-DFT transitions to a simulated absorption spectrum</b><span class="tag">interactive · illustrative data</span></div>
+      <div class="tddft-ctrl">
+        <div class="seg" id="funcSeg" aria-label="Functional">
+          <button data-f="b3lyp">B3LYP</button>
+          <button class="on" data-f="cam">CAM-B3LYP</button>
+          <button data-f="wb97">ωB97X-D</button>
+        </div>
+        <label class="ctl">Broadening σ <input type="range" id="sig" min="0.08" max="0.40" step="0.01" value="0.20"><b class="mono" id="sigV">0.20 eV</b></label>
+        <label class="ctl"><input type="checkbox" id="showExp" checked> Measured band</label>
+      </div>
+      <div id="specBox"></div>
+      <div class="scroll-x">
+        <table class="tbl" id="stTbl" style="min-width:560px">
+          <thead><tr><th>State</th><th>E (eV)</th><th>λ (nm)</th><th>f</th><th>Character</th><th>Δμ (D)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <figcaption>Each TD-DFT excited state is a stick at its vertical excitation energy with height set by the oscillator strength f; broadening each stick with a Gaussian of width σ gives a spectrum to compare with experiment. The weak, low-energy CT state (orange) is where functionals disagree most. Global hybrids such as B3LYP tend to place charge-transfer states too low in energy; range-separated functionals (CAM-B3LYP, ωB97X-D) correct the long-range exchange and are the usual check. A uniform offset from the measured band is common for TD-DFT; the order and character of the states are what the comparison tests. All numbers here are illustrative.</figcaption>
+    </figure>
+
+    <div class="rv" style="margin-top:56px">
+      <h3 style="font-size:26px;margin-bottom:18px">Working equations</h3>
+      <div class="eqs">
+        <div class="eq"><small>Linear-response TD-DFT</small><div class="f"><span class="mat"><i>A</i><i>B</i><i>B*</i><i>A*</i></span><span class="vec"><i>X</i><i>Y</i></span> = ω <span class="mat"><span>1</span><span>0</span><span>0</span><span>−1</span></span><span class="vec"><i>X</i><i>Y</i></span></div><p>Casida equations: the eigenvalues ω are the vertical excitation energies; X and Y give each state's orbital make-up.</p></div>
+        <div class="eq"><small>Oscillator strength</small><div class="f">f = ⅔ ΔE |⟨Ψ₀| μ̂ |Ψₙ⟩|²</div><p>Brightness of each transition, from its transition dipole moment (atomic units). Dark CT states have small f.</p></div>
+        <div class="eq"><small>Dipole change</small><div class="f">Δμ = | μ<sub>e</sub> − μ<sub>g</sub> | ≈ e · D<sub>CT</sub></div><p>Excited-state minus ground-state dipole, or the charge-separation distance between the hole and electron centroids.</p></div>
+        <div class="eq"><small>Simulated spectrum</small><div class="f">ε(E) ∝ Σ<sub>n</sub> f<sub>n</sub> exp[ −(E − E<sub>n</sub>)² / 2σ² ]</div><p>Gaussian broadening of the stick spectrum, as in Figure 3, for comparison with the measured absorption.</p></div>
+      </div>
+    </div>
+
+    <div class="rv" style="margin-top:56px">
+      <h3 style="font-size:26px;margin-bottom:8px">Where theory meets experiment</h3>
+      <p class="muted" style="max-width:760px">Each quantity is measured and computed independently. Agreement supports an assignment; disagreement is a pointer to solvent, film or vibronic effects the model leaves out.</p>
+      <div class="scroll-x">
+      <table class="compare" style="min-width:680px">
+        <thead><tr><th>Quantity</th><th>Experiment</th><th>Calculation</th></tr></thead>
+        <tbody>
+          <tr><td>Band position</td><td>UV–Vis absorption maximum, solution and film</td><td>TD-DFT vertical excitation energy and oscillator strength</td></tr>
+          <tr><td>Emission &amp; Stokes shift</td><td>Steady-state fluorescence</td><td>TD-DFT on the optimised S₁ geometry</td></tr>
+          <tr><td>Δμ</td><td>Second-derivative term of the EA / SF spectrum (Liptay analysis)</td><td>μ<sub>e</sub> − μ<sub>g</sub> from the TD-DFT excited-state density</td></tr>
+          <tr><td>Δα</td><td>First-derivative term of the EA / SF spectrum</td><td>Finite-field or response polarizabilities of S₀ and S₁</td></tr>
+          <tr><td>CT character</td><td>Large Δμ, strong second-derivative EA shape, field-induced quenching</td><td>Separated NTOs, small hole–electron overlap, large D<sub>CT</sub></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHOTOPHYSICS ============ -->
+<section id="photophysics">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">03 · Photophysics</div>
+      <h2>What happens after a molecule absorbs a photon</h2>
+      <p class="sub">An excited molecule can emit light, turn the energy into heat, cross to a triplet state, or transfer an electron to form a charge-transfer state. The balance between these channels decides whether a material is a good emitter, a good light harvester, or neither.</p>
+    </div>
+    <p class="read rv">For a candidate acceptor, the useful outcome is a state that separates charge efficiently while losing little energy to heat. Electric-field spectroscopy identifies which states carry that charge-transfer character; fluorescence quantum yields and lifetimes show how fast each loss channel competes.</p>
+
+    <div class="qty rv">
+      <div><b>Δμ</b><span>change in dipole moment on excitation; large for CT states</span></div>
+      <div><b>Δα</b><span>change in polarizability; how easily the excited electron cloud deforms</span></div>
+      <div><b>Φ<sub>F</sub></b><span>fluorescence quantum yield; fraction of excitations emitted</span></div>
+      <div><b>τ<sub>F</sub></b><span>fluorescence lifetime; how long the excited state survives</span></div>
+      <div><b>Δ<span style="font-family:var(--sans);font-style:normal;font-weight:500">ν̃</span></b><span>Stokes shift; energy lost to relaxation before emission</span></div>
+    </div>
+
+    <figure class="plate rv">
+      <div class="fhead"><b>Figure 4. Jablonski diagram with a charge-transfer state and the Stark effect</b><span class="tag">schematic</span></div>
+      <div class="scroll-x"><svg viewBox="0 0 980 420" role="img" aria-label="Jablonski diagram showing absorption, fluorescence, internal conversion, intersystem crossing, CT state formation, and the energy shift of a state in an electric field">
+        <defs>
+          <marker id="jA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
+          <marker id="jE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--emit)"/></marker>
+          <marker id="jC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ct)"/></marker>
+          <marker id="jM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
+        </defs>
+        <g font-family="Times New Roman, Times, serif" font-size="16" fill="var(--ink)">
+          <!-- S0 -->
+          <line x1="60" y1="370" x2="420" y2="370" stroke="var(--ink)" stroke-width="3.5"/>
+          <line x1="60" y1="352" x2="420" y2="352" stroke="var(--line)" stroke-width="1.5"/>
+          <line x1="60" y1="336" x2="420" y2="336" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="40" y="375" text-anchor="end" font-weight="700">S₀</text>
+          <!-- S1 -->
+          <line x1="60" y1="110" x2="300" y2="110" stroke="var(--accent)" stroke-width="3.5"/>
+          <line x1="60" y1="92" x2="300" y2="92" stroke="var(--line)" stroke-width="1.5"/>
+          <line x1="60" y1="76" x2="300" y2="76" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="40" y="115" text-anchor="end" font-weight="700" fill="var(--accent)">S₁</text>
+          <!-- CT -->
+          <line x1="330" y1="165" x2="460" y2="165" stroke="var(--ct)" stroke-width="3.5"/>
+          <text x="470" y="170" font-weight="700" fill="var(--ct)">CT</text>
+          <!-- T1 -->
+          <line x1="305" y1="225" x2="395" y2="225" stroke="var(--muted)" stroke-width="3.5"/>
+          <text x="403" y="230" font-weight="700" fill="var(--muted)">T₁</text>
+          <!-- arrows -->
+          <path d="M90 368V82" stroke="var(--accent)" stroke-width="2.5" fill="none" marker-end="url(#jA)"/>
+          <text x="98" y="250" fill="var(--accent)" font-style="italic">absorption</text>
+          <path d="M140 80 q6 6 0 12 q-6 6 0 12" stroke="var(--muted)" stroke-width="1.6" fill="none"/>
+          <text x="150" y="100" font-size="13" fill="var(--muted)">vibrational relaxation</text>
+          <path d="M200 112V366" stroke="var(--emit)" stroke-width="2.5" fill="none" marker-end="url(#jE)"/>
+          <text x="208" y="300" fill="var(--emit)" font-style="italic">fluorescence</text>
+          <path d="M260 112 q8 10 0 20 q-8 10 0 20 q8 10 0 20 q-8 10 0 20 q8 10 0 20 q-8 10 0 20 q8 10 0 20 q-8 10 0 20 q8 10 0 20 q-8 10 0 20 q8 10 0 20 q-8 10 0 12" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#jM)"/>
+          <text x="232" y="345" font-size="13" fill="var(--muted)" text-anchor="end">IC</text>
+          <path d="M290 112 L 330 220" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#jM)"/>
+          <text x="318" y="208" font-size="13" fill="var(--muted)" text-anchor="end">ISC</text>
+          <path d="M300 112 C 340 120, 370 140, 385 158" stroke="var(--ct)" stroke-width="2.5" fill="none" marker-end="url(#jC)"/>
+          <text x="352" y="122" font-size="14" fill="var(--ct)">charge transfer</text>
+          <path d="M440 168V366" stroke="var(--ct)" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#jC)"/>
+          <text x="448" y="300" font-size="14" fill="var(--ct)">CT emission or</text>
+          <text x="448" y="318" font-size="14" fill="var(--ct)">recombination</text>
+
+          <!-- Stark inset -->
+          <rect x="590" y="50" width="360" height="330" fill="var(--bg)" stroke="var(--line)"/>
+          <text x="770" y="80" text-anchor="middle" font-weight="700">Stark effect on a transition</text>
+          <text x="660" y="110" text-anchor="middle" font-style="italic" fill="var(--muted)">F = 0</text>
+          <text x="870" y="110" text-anchor="middle" font-style="italic" fill="var(--muted)">F ≠ 0</text>
+          <line x1="620" y1="320" x2="700" y2="320" stroke="var(--ink)" stroke-width="3"/>
+          <line x1="620" y1="170" x2="700" y2="170" stroke="var(--accent)" stroke-width="3"/>
+          <path d="M660 318V176" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#jA)"/>
+          <text x="666" y="250" font-size="14" fill="var(--accent)" font-style="italic">ΔE₀</text>
+          <line x1="830" y1="326" x2="910" y2="326" stroke="var(--ink)" stroke-width="3"/>
+          <line x1="830" y1="200" x2="910" y2="200" stroke="var(--ct)" stroke-width="3"/>
+          <line x1="830" y1="170" x2="910" y2="170" stroke="var(--line)" stroke-dasharray="4 4"/>
+          <path d="M870 324V206" stroke="var(--ct)" stroke-width="2" fill="none" marker-end="url(#jC)"/>
+          <text x="876" y="270" font-size="14" fill="var(--ct)" font-style="italic">ΔE(F)</text>
+          <path d="M720 170 C 770 170, 790 200, 820 200" stroke="var(--muted)" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+          <text x="770" y="355" text-anchor="middle" font-size="16" font-style="italic">ΔE(F) = ΔE₀ − Δμ·F − ½ F·Δα·F</text>
+        </g>
+      </svg></div>
+      <figcaption>Left: the main pathways after excitation. IC, internal conversion; ISC, intersystem crossing to the triplet T₁. A charge-transfer (CT) state can form from S₁ and then emit or recombine. Right: in an external field F, the transition energy shifts by an amount set by Δμ and Δα. Electroabsorption and Stark fluorescence spectroscopy measure this shift; TD-DFT predicts it.</figcaption>
+    </figure>
+
+    <figure class="plate rv">
+      <div class="fhead"><b>Figure 5. Competing decay channels of S₁</b><span class="tag">kinetic scheme</span></div>
+      <div class="kin">
+        <div><svg viewBox="0 0 560 250" role="img" aria-label="Kinetic scheme of radiative and nonradiative decay from the S1 state" style="width:100%;height:auto;display:block">
+          <defs>
+            <marker id="k4g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#14a06d"/></marker>
+            <marker id="k4m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a94a8"/></marker>
+            <marker id="k4o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d9622a"/></marker>
+            <marker id="k4v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a55e0"/></marker>
+            <filter id="k4b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+          </defs>
+          <g font-family="Times New Roman, Times, serif" font-size="15" fill="var(--ink)">
+            <ellipse cx="170" cy="40" rx="120" ry="12" fill="#2f5bff" opacity=".18" filter="url(#k4b)"/>
+            <line x1="40" y1="40" x2="300" y2="40" stroke="#2f5bff" stroke-width="5" stroke-linecap="round"/>
+            <text x="20" y="45" text-anchor="middle" font-weight="700" fill="#2f5bff">S₁</text>
+            <line x1="40" y1="215" x2="520" y2="215" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+            <text x="20" y="220" text-anchor="middle" font-weight="700">S₀</text>
+            <line x1="340" y1="110" x2="420" y2="110" stroke="#7a55e0" stroke-width="5" stroke-linecap="round"/>
+            <text x="430" y="115" font-weight="700" fill="#7a55e0">T₁</text>
+            <line x1="440" y1="80" x2="520" y2="80" stroke="#d9622a" stroke-width="5" stroke-linecap="round"/>
+            <text x="528" y="85" font-weight="700" fill="#d9622a">CT</text>
+            <path d="M80 46 V206" stroke="#14a06d" stroke-width="3" marker-end="url(#k4g)"/>
+            <path d="M92 70 q8 6 0 12 q-8 6 0 12 q8 6 0 12" fill="none" stroke="#14a06d" stroke-width="1.4" opacity=".8"/>
+            <text x="102" y="130" fill="#14a06d">k<tspan font-size="11" dy="3">r</tspan><tspan dy="-3"> fluorescence</tspan></text>
+            <path d="M180 46 q10 9 0 18 q-10 9 0 18 q10 9 0 18 q-10 9 0 18 q10 9 0 18 q-10 9 0 18 q10 9 0 18 q-10 9 0 18 l0 8" fill="none" stroke="#8a94a8" stroke-width="2" marker-end="url(#k4m)"/>
+            <text x="194" y="170" fill="var(--muted)">k<tspan font-size="11" dy="3">IC</tspan></text>
+            <path d="M260 46 C290 60,320 80,350 104" fill="none" stroke="#7a55e0" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#k4v)"/>
+            <text x="300" y="66" fill="#7a55e0">k<tspan font-size="11" dy="3">ISC</tspan></text>
+            <path d="M300 38 C360 30,420 50,455 74" fill="none" stroke="#d9622a" stroke-width="2.6" marker-end="url(#k4o)"/>
+            <text x="395" y="34" fill="#d9622a">k<tspan font-size="11" dy="3">CT</tspan></text>
+          </g>
+        </svg></div>
+        <dl>
+          <dt>quantum yield</dt><dd>Φ<sub>F</sub> = k<sub>r</sub> / (k<sub>r</sub> + k<sub>nr</sub>)</dd>
+          <dt>lifetime</dt><dd>τ<sub>F</sub> = 1 / (k<sub>r</sub> + k<sub>nr</sub>)</dd>
+          <dt>radiative rate</dt><dd>k<sub>r</sub> = Φ<sub>F</sub> / τ<sub>F</sub></dd>
+          <dt>nonradiative rate</dt><dd>k<sub>nr</sub> = k<sub>IC</sub> + k<sub>ISC</sub> + k<sub>CT</sub></dd>
+        </dl>
+      </div>
+      <figcaption>Fluorescence competes with internal conversion, intersystem crossing and charge transfer. Measuring Φ<sub>F</sub> and τ<sub>F</sub> gives k<sub>r</sub> and the total nonradiative rate. When an applied field speeds up charge transfer, k<sub>nr</sub> rises and fluorescence is quenched, which Stark fluorescence spectroscopy detects.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ METHODS ============ -->
+<section id="methods" class="band">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">04 · Methods</div>
+      <h2>Measuring a molecule's response to light<br>and to an electric field</h2>
+      <p class="sub">An absorption spectrum shows where a transition occurs. Electric-field spectroscopy shows what kind of transition it is. A field of 0.1–1 MV cm⁻¹ is applied across a thin film and the small field-induced change in absorption (EA) or fluorescence (SF) is recorded, then fitted with Liptay theory.</p>
+    </div>
+
+    <div class="grid3 rv">
+      <div class="card hover mcard"><div class="ic" style="background:var(--sky-soft);color:var(--sky)">UV</div><h3>Absorption &amp; fluorescence</h3><div class="s">UV–Vis · PL · solution &amp; film</div><p>Steady-state spectra of NFA candidates in solution and thin films, with quantum yield and Stokes shift.</p></div>
+      <div class="card hover mcard"><div class="ic" style="background:var(--accent-soft);color:var(--accent)">EA</div><h3>Electroabsorption</h3><div class="s">field-modulated absorption</div><p>ΔA detected at twice the modulation frequency with a lock-in amplifier. Gives Δμ and Δα of the absorbing state.</p></div>
+      <div class="card hover mcard"><div class="ic" style="background:var(--emit-soft);color:var(--emit)">SF</div><h3>Stark fluorescence</h3><div class="s">field-modulated emission</div><p>Change in fluorescence intensity and shape in a field: Δμ and Δα of the emitting state, and field-induced quenching.</p></div>
+      <div class="card hover mcard"><div class="ic" style="background:var(--violet-soft);color:var(--violet)">TD</div><h3>DFT &amp; TD-DFT</h3><div class="s">quantum-chemical calculation</div><p>Geometries, frontier orbitals, excitation energies, NTOs and excited-state dipole moments to assign each band.</p></div>
+      <div class="card hover mcard"><div class="ic" style="background:var(--ct-soft);color:var(--ct)">CT</div><h3>Excited-state relaxation</h3><div class="s">energy · charge transfer</div><p>Pathways that decide whether a CT state forms, emits or recombines, and how fast.</p></div>
+      <div class="card hover mcard"><div class="ic" style="background:var(--band);color:var(--ink)">Py</div><h3>Spectral analysis</h3><div class="s">python · fitting</div><p>Liptay fitting of EA/SF spectra, band deconvolution and comparison with simulated TD-DFT spectra.</p></div>
+    </div>
+
+    <figure class="plate rv">
+      <div class="fhead"><b>Figure 6. Liptay analysis of EA and SF spectra</b><span class="tag">interactive · move the sliders</span></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+        <div class="seg" id="lipSeg"><button class="on" data-m="ea">Electroabsorption</button><button data-m="sf">Stark fluorescence</button></div>
+        <span class="muted" style="font-size:13.5px">— band &nbsp; <span style="color:var(--accent)">━</span> field-induced change &nbsp; <span style="color:var(--violet)">┅</span> Δμ² (2nd-derivative) part</span>
+      </div>
+      <div class="liptay-ctrl">
+        <label><span>Δμ, change in dipole moment: <b id="lmuV"></b></span><input type="range" id="lmu" min="0" max="25" step="0.5" value="12"></label>
+        <label><span>Δα, change in polarizability: <b id="lalV"></b></span><input type="range" id="lal" min="0" max="1000" step="10" value="300"></label>
+        <label><span>Applied field F: <b id="lfV"></b></span><input type="range" id="lf" min="0.1" max="1" step="0.05" value="0.5"></label>
+      </div>
+      <div id="lipBox"></div>
+      <div class="formula">ΔA(ν̃) ∝ F² [ aA + bν̃ · d(A/ν̃)/dν̃ + cν̃ · d²(A/ν̃)/dν̃² ], &nbsp; b ∝ Δα̅, &nbsp; c ∝ |Δμ|²</div>
+      <figcaption>The field-induced spectrum is fitted as a linear combination of the zeroth, first and second derivatives of the absorption (EA) or emission (SF) band. The first-derivative term gives the change in mean polarizability; the second-derivative term grows with |Δμ|². A strong second-derivative shape is the signature of charge-transfer character. In SF mode, a negative zeroth-order term represents field-induced quenching, and spectra are analysed with I<sub>F</sub>/ν̃³ in place of A/ν̃. Band shapes and coefficients are illustrative.</figcaption>
+    </figure>
+
+    <figure class="plate rv">
+      <div class="fhead"><b>Figure 7. Electroabsorption and Stark fluorescence set-up</b><span class="tag">optical layout</span></div>
+      <div class="scroll-x"><svg viewBox="0 0 1000 340" role="img" aria-label="Optical layout of an electroabsorption and Stark fluorescence spectrometer" style="min-width:760px">
+        <defs>
+          <linearGradient id="f6bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1531"/><stop offset="1" stop-color="#141f45"/></linearGradient>
+          <radialGradient id="f6lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c8"/><stop offset=".4" stop-color="#ffd166"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
+          <linearGradient id="f6white" x1="0" x2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+          <linearGradient id="f6grat" x1="0" x2="1"><stop offset="0" stop-color="#7a00ff"/><stop offset=".25" stop-color="#0050ff"/><stop offset=".45" stop-color="#00d090"/><stop offset=".65" stop-color="#ffe600"/><stop offset=".85" stop-color="#ff5a00"/><stop offset="1" stop-color="#c00000"/></linearGradient>
+          <linearGradient id="f6pmt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6789"/><stop offset=".5" stop-color="#2b3556"/><stop offset="1" stop-color="#1a2240"/></linearGradient>
+          <filter id="f6glow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="4"/></filter>
+          <marker id="f6m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9fb0dd"/></marker>
+          <marker id="f6e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4be3a2"/></marker>
+        </defs>
+        <rect x="0" y="0" width="1000" height="340" fill="url(#f6bg)"/>
+        <g opacity=".07" stroke="#ffffff"><path d="M0 40H1000M0 80H1000M0 120H1000M0 160H1000M0 200H1000M0 240H1000M0 280H1000M0 320H1000"/><path d="M50 0V340M100 0V340M150 0V340M200 0V340M250 0V340M300 0V340M350 0V340M400 0V340M450 0V340M500 0V340M550 0V340M600 0V340M650 0V340M700 0V340M750 0V340M800 0V340M850 0V340M900 0V340M950 0V340"/></g>
+        <g font-family="Times New Roman, Times, serif" font-size="15" fill="#e8edff">
+          <!-- beams -->
+          <path d="M84 120 H180" stroke="url(#f6white)" stroke-width="10" opacity=".35" filter="url(#f6glow)"/>
+          <path d="M84 120 H180" stroke="url(#f6white)" stroke-width="3"/>
+          <path d="M290 120 H658" stroke="#3fd0ff" stroke-width="10" opacity=".45" filter="url(#f6glow)"/>
+          <path d="M290 120 H658" stroke="#7fe2ff" stroke-width="3"/>
+          <!-- lamp -->
+          <circle cx="62" cy="120" r="40" fill="url(#f6lamp)"/>
+          <circle cx="62" cy="120" r="11" fill="#fffbe6"/>
+          <text x="62" y="186" text-anchor="middle" font-weight="700">Xe lamp</text>
+          <text x="62" y="204" text-anchor="middle" font-size="13" fill="#a9b4d6">white light</text>
+          <!-- monochromator -->
+          <rect x="180" y="84" width="110" height="72" rx="8" fill="#1d2a57" stroke="#4a5d9e"/>
+          <path d="M205 140 L265 100" stroke="url(#f6grat)" stroke-width="6"/>
+          <text x="235" y="186" text-anchor="middle" font-weight="700">Monochromator</text>
+          <text x="235" y="204" text-anchor="middle" font-size="13" fill="#a9b4d6">selects one ν̃</text>
+          <!-- polarizer -->
+          <ellipse cx="372" cy="120" rx="10" ry="34" fill="#2b3a72" stroke="#8fa6ff" stroke-width="1.6"/>
+          <path d="M372 92 V148 M367 96 V144 M377 96 V144" stroke="#8fa6ff" stroke-width="1"/>
+          <text x="372" y="186" text-anchor="middle" font-weight="700">Polarizer</text>
+          <text x="372" y="204" text-anchor="middle" font-size="13" fill="#a9b4d6">angle χ to F</text>
+          <!-- sample -->
+          <rect x="482" y="72" width="8" height="96" fill="#9fd4ff"/>
+          <rect x="490" y="72" width="22" height="96" fill="#f08a4b"/>
+          <rect x="512" y="72" width="8" height="96" fill="#c9cfdc"/>
+          <rect x="474" y="64" width="54" height="112" rx="6" fill="none" stroke="#ffb27a" stroke-dasharray="4 3"/>
+          <text x="501" y="38" text-anchor="middle" font-weight="700">Sample</text>
+          <text x="501" y="56" text-anchor="middle" font-size="13" fill="#ffd1b0">ITO | NFA film | Al</text>
+          <path d="M486 176 V258 M516 176 V258" stroke="#9fb0dd" stroke-width="1.4" fill="none"/>
+          <text x="474" y="200" text-anchor="middle" font-size="15" fill="#ffd1b0" font-weight="700">+</text>
+          <text x="528" y="200" text-anchor="middle" font-size="15" fill="#ffd1b0" font-weight="700">−</text>
+          <!-- function generator -->
+          <rect x="420" y="258" width="162" height="74" rx="8" fill="#1d2a57" stroke="#4a5d9e"/>
+          <path d="M436 286 c8 -22 16 -22 24 0 s16 22 24 0 s16 -22 24 0 s16 22 24 0 s16 -22 24 0" fill="none" stroke="#ffd166" stroke-width="2"/>
+          <text x="501" y="322" text-anchor="middle" font-size="13" fill="#a9b4d6">V = V₀ sin 2πft</text>
+          <!-- PMT -->
+          <rect x="660" y="96" width="92" height="48" rx="10" fill="url(#f6pmt)" stroke="#6f7fae"/>
+          <ellipse cx="660" cy="120" rx="8" ry="24" fill="#7fe2ff" opacity=".7"/>
+          <text x="706" y="186" text-anchor="middle" font-weight="700">Photomultiplier</text>
+          <text x="706" y="204" text-anchor="middle" font-size="13" fill="#a9b4d6">transmitted light</text>
+          <path d="M752 120 H800" stroke="#9fb0dd" stroke-width="1.6" marker-end="url(#f6m)"/>
+          <!-- lock-in -->
+          <rect x="806" y="76" width="170" height="104" rx="10" fill="#1d2a57" stroke="#4a5d9e"/>
+          <rect x="820" y="90" width="142" height="54" rx="4" fill="#09122b" stroke="#2f3f73"/>
+          <path d="M826 117 c6 -18 12 -18 18 0 s12 18 18 0 s12 -18 18 0 s12 18 18 0 s12 -18 18 0 s12 18 18 0 s12 -18 18 0" fill="none" stroke="#4be3a2" stroke-width="1.8"/>
+          <text x="891" y="166" text-anchor="middle" font-size="13" fill="#a9b4d6">reads the 2f signal</text>
+          <text x="891" y="204" text-anchor="middle" font-weight="700">Lock-in amplifier</text>
+          <!-- reference -->
+          <path d="M582 300 H958 V184" stroke="#9fb0dd" stroke-width="1.4" stroke-dasharray="5 4" fill="none" marker-end="url(#f6m)"/>
+          <text x="800" y="292" text-anchor="middle" font-size="13" fill="#a9b4d6">reference, f</text>
+          <!-- SF branch -->
+          <path d="M524 150 C556 190,572 228,598 250" stroke="#4be3a2" stroke-width="2.4" stroke-dasharray="6 4" fill="none" marker-end="url(#f6e)"/>
+          <rect x="600" y="234" width="150" height="40" rx="8" fill="#123a32" stroke="#4be3a2"/>
+          <text x="675" y="259" text-anchor="middle" font-size="13" fill="#bff7df">SF: emission detector</text>
+          <text x="20" y="28" font-size="14" fill="#a9b4d6" font-style="italic">Field-modulated spectroscopy · lock-in detection at 2f</text>
+        </g>
+      </svg></div>
+      <figcaption>A sinusoidal voltage at frequency f is applied across the film between a transparent ITO electrode and a semitransparent Al electrode. Because the change scales with F², the change in transmitted light appears at 2f and is measured with a lock-in amplifier; ΔA = −ΔT / (T ln 10), typically 10⁻⁵ to 10⁻³. Spectra at different angles χ between light polarization and field give the angle between Δμ and the transition dipole. For Stark fluorescence, the field-induced change in emission is detected instead.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ INTERESTS ============ -->
+<section id="interests">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">05 · Research interests</div>
+      <h2>Following light-driven charge and<br>energy flow in time</h2>
+      <p class="sub">My M.Sc. work gives a static picture of charge redistribution, measured and computed. Next, I want to add the time dimension.</p>
+    </div>
+    <div class="grid4 rv">
+      <div class="card hover icard"><div class="bar" style="background:#6d5cff"></div><div class="scale">10⁻¹⁸ s</div><h3><a href="https://scholar.google.com/citations?view_op=search_authors&amp;hl=en&amp;mauthors=label:attosecond_science" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Attosecond science</a></h3><p>Light pulses short enough to resolve electron motion: charge migration that begins before nuclei move.</p></div>
+      <div class="card hover icard"><div class="bar" style="background:#3a8bff"></div><div class="scale">10⁻¹⁵ – 10⁻¹² s</div><h3><a href="https://scholar.google.com/citations?view_op=search_authors&amp;hl=en&amp;mauthors=label:ultrafast_spectroscopy" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Ultrafast spectroscopy</a></h3><p>Femtosecond pump–probe and transient absorption follow excited states as they relax and separate charge.</p></div>
+      <div class="card hover icard"><div class="bar" style="background:#ff8a4c"></div><div class="scale">10⁻¹³ – 10⁻⁹ s</div><h3>Charge transfer</h3><p>Intramolecular and interfacial CT states in donor–acceptor dyads: how they form, separate, or recombine.</p></div>
+      <div class="card hover icard"><div class="bar" style="background:#22c7a9"></div><div class="scale">10⁻⁹ s</div><h3>Fluorescence</h3><p>Steady-state, time-resolved and Stark fluorescence as probes of excited-state structure and loss channels.</p></div>
+    </div>
+
+    <figure class="plate rv">
+      <div class="fhead"><b>Figure 8. Time scales of molecular photophysics</b><span class="tag">logarithmic time axis</span></div>
+      <div class="scroll-x"><svg viewBox="0 0 1000 470" role="img" aria-label="Logarithmic time axis from one attosecond to ten nanoseconds showing molecular processes and the spectroscopic techniques that resolve them">
+      <defs>
+      <filter id="t7g" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+      <linearGradient id="t7ax" x1="0" x2="1"><stop offset="0" stop-color="#7b4dff"/><stop offset=".3" stop-color="#1fa2e6"/><stop offset=".6" stop-color="#f07a3c"/><stop offset="1" stop-color="#22c38a"/></linearGradient>
+      <linearGradient id="t7bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f8ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+      <marker id="t7m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6a3fd4"/></marker>
+      <linearGradient id="t7l0" x1="0" x2="1"><stop offset="0" stop-color="#7b4dff"/><stop offset="1" stop-color="#5a2fd6"/></linearGradient>
+      <linearGradient id="t7l1" x1="0" x2="1"><stop offset="0" stop-color="#1fa2e6"/><stop offset="1" stop-color="#0a74b8"/></linearGradient>
+      <linearGradient id="t7l2" x1="0" x2="1"><stop offset="0" stop-color="#f07a3c"/><stop offset="1" stop-color="#c2551f"/></linearGradient>
+      <linearGradient id="t7l3" x1="0" x2="1"><stop offset="0" stop-color="#9a6bff"/><stop offset="1" stop-color="#6a3fd4"/></linearGradient>
+      <linearGradient id="t7l4" x1="0" x2="1"><stop offset="0" stop-color="#22c38a"/><stop offset="1" stop-color="#13895f"/></linearGradient>
+      </defs>
+      <g font-family="Times New Roman, Times, serif" font-size="15" fill="var(--ink)">
+      <rect x="10" y="10" width="980" height="450" rx="12" fill="url(#t7bg)" stroke="var(--line)"/>
+      <line x1="150" y1="40" x2="150" y2="300" stroke="var(--line)" stroke-dasharray="0"/>
+      <line x1="232" y1="40" x2="232" y2="300" stroke="var(--line)" stroke-dasharray="2 5"/>
+      <line x1="314" y1="40" x2="314" y2="300" stroke="var(--line)" stroke-dasharray="2 5"/>
+      <line x1="396" y1="40" x2="396" y2="300" stroke="var(--line)" stroke-dasharray="0"/>
+      <line x1="478" y1="40" x2="478" y2="300" stroke="var(--line)" stroke-dasharray="2 5"/>
+      <line x1="560" y1="40" x2="560" y2="300" stroke="var(--line)" stroke-dasharray="2 5"/>
+      <line x1="642" y1="40" x2="642" y2="300" stroke="var(--line)" stroke-dasharray="0"/>
+      <line x1="724" y1="40" x2="724" y2="300" stroke="var(--line)" stroke-dasharray="2 5"/>
+      <line x1="806" y1="40" x2="806" y2="300" stroke="var(--line)" stroke-dasharray="2 5"/>
+      <line x1="888" y1="40" x2="888" y2="300" stroke="var(--line)" stroke-dasharray="0"/>
+      <line x1="970" y1="40" x2="970" y2="300" stroke="var(--line)" stroke-dasharray="2 5"/>
+      <text x="30" y="46" font-weight="700" fill="var(--muted)" font-style="italic">Processes</text>
+      <rect x="232.0" y="66" width="246.0" height="30" rx="15" fill="#5a2fd6" opacity=".35" filter="url(#t7g)"/>
+      <rect x="232.0" y="62" width="246.0" height="30" rx="15" fill="url(#t7l0)"/>
+      <ellipse cx="254.0" cy="77" rx="9" ry="4.5" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="254.0" cy="77" r="2.6" fill="#fff"/><circle cx="263.0" cy="77" r="1.8" fill="#fff"/>
+      <text x="272.0" y="82" fill="#ffffff" font-weight="700" font-size="14">charge migration</text>
+      <rect x="478.0" y="110" width="246.0" height="30" rx="15" fill="#0a74b8" opacity=".35" filter="url(#t7g)"/>
+      <rect x="478.0" y="106" width="246.0" height="30" rx="15" fill="url(#t7l1)"/>
+      <path d="M490.0 121 l3 -5 l4 10 l4 -10 l4 10 l4 -10 l3 5" fill="none" stroke="#fff" stroke-width="1.6"/>
+      <text x="518.0" y="126" fill="#ffffff" font-weight="700">internal conversion</text>
+      <rect x="560.0" y="154" width="328.0" height="30" rx="15" fill="#c2551f" opacity=".35" filter="url(#t7g)"/>
+      <rect x="560.0" y="150" width="328.0" height="30" rx="15" fill="url(#t7l2)"/>
+      <circle cx="575.0" cy="165" r="4" fill="#fff"/><circle cx="591.0" cy="165" r="4" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M580.0 165h6" stroke="#fff" stroke-width="1.6"/><path d="M585.0 162l3 3l-3 3" fill="none" stroke="#fff" stroke-width="1.6"/>
+      <text x="600.0" y="170" fill="#ffffff" font-weight="700">energy & charge transfer</text>
+      <rect x="724.0" y="198" width="246.0" height="30" rx="15" fill="#6a3fd4" opacity=".35" filter="url(#t7g)"/>
+      <rect x="724.0" y="194" width="246.0" height="30" rx="15" fill="url(#t7l3)"/>
+      <path d="M739.0 215v-12m-3 3l3-3l3 3M751.0 203v12m-3-3l3 3l3-3" fill="none" stroke="#fff" stroke-width="1.6"/>
+      <text x="764.0" y="214" fill="#ffffff" font-weight="700">intersystem crossing</text>
+      <path d="M966.0 209h10" stroke="#6a3fd4" stroke-width="2" opacity=".6"/>
+      <rect x="806.0" y="242" width="164.0" height="30" rx="15" fill="#13895f" opacity=".35" filter="url(#t7g)"/>
+      <rect x="806.0" y="238" width="164.0" height="30" rx="15" fill="url(#t7l4)"/>
+      <path d="M817.0 253 q3 -7 6 0 t6 0 t6 0" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M835.0 250l4 3l-4 3" fill="none" stroke="#fff" stroke-width="1.6"/>
+      <text x="846.0" y="258" fill="#ffffff" font-weight="700">fluorescence</text>
+      <path d="M966.0 253h10" stroke="#13895f" stroke-width="2" opacity=".6"/>
+      <rect x="150" y="296" width="820" height="10" rx="5" fill="url(#t7ax)"/>
+      <circle cx="150" cy="301" r="6" fill="#fff" stroke="var(--ink)" stroke-width="1.4"/>
+      <text x="150" y="328" text-anchor="middle" font-weight="700" fill="var(--ink)">1 as</text>
+      <circle cx="232" cy="301" r="3.5" fill="#fff" stroke="var(--ink)" stroke-width="1.4"/>
+      <text x="232" y="328" text-anchor="middle" font-weight="400" fill="var(--muted)">10 as</text>
+      <circle cx="314" cy="301" r="3.5" fill="#fff" stroke="var(--ink)" stroke-width="1.4"/>
+      <text x="314" y="328" text-anchor="middle" font-weight="400" fill="var(--muted)">100 as</text>
+      <circle cx="396" cy="301" r="6" fill="#fff" stroke="var(--ink)" stroke-width="1.4"/>
+      <text x="396" y="328" text-anchor="middle" font-weight="700" fill="var(--ink)">1 fs</text>
+      <circle cx="478" cy="301" r="3.5" fill="#fff" stroke="var(--ink)" stroke-width="1.4"/>
+      <text x="478" y="328" text-anchor="middle" font-weight="400" fill="var(--muted)">10 fs</text>
+      <circle cx="560" cy="301" r="3.5" fill="#fff" stroke="var(--ink)" stroke-width="1.4"/>
+      <text x="560" y="328" text-anchor="middle" font-weight="400" fill="var(--muted)">100 fs</text>
+      <circle cx="642" cy="301" r="6" fill="#fff" stroke="var(--ink)" stroke-width="1.4"/>
+      <text x="642" y="328" text-anchor="middle" font-weight="700" fill="var(--ink)">1 ps</text>
+      <circle cx="724" cy="301" r="3.5" fill="#fff" stroke="var(--ink)" stroke-width="1.4"/>
+      <text x="724" y="328" text-anchor="middle" font-weight="400" fill="var(--muted)">10 ps</text>
+      <circle cx="806" cy="301" r="3.5" fill="#fff" stroke="var(--ink)" stroke-width="1.4"/>
+      <text x="806" y="328" text-anchor="middle" font-weight="400" fill="var(--muted)">100 ps</text>
+      <circle cx="888" cy="301" r="6" fill="#fff" stroke="var(--ink)" stroke-width="1.4"/>
+      <text x="888" y="328" text-anchor="middle" font-weight="700" fill="var(--ink)">1 ns</text>
+      <circle cx="970" cy="301" r="3.5" fill="#fff" stroke="var(--ink)" stroke-width="1.4"/>
+      <text x="970" y="328" text-anchor="middle" font-weight="400" fill="var(--muted)">10 ns</text>
+      <text x="30" y="306" font-weight="700" fill="var(--muted)" font-style="italic">Time</text>
+      <text x="30" y="352" font-size="13" fill="var(--muted)" font-style="italic">light travels</text>
+      <text x="150" y="352" text-anchor="middle" font-size="13" fill="var(--muted)" font-style="italic">0.3 nm</text>
+      <text x="396" y="352" text-anchor="middle" font-size="13" fill="var(--muted)" font-style="italic">0.3 µm</text>
+      <text x="642" y="352" text-anchor="middle" font-size="13" fill="var(--muted)" font-style="italic">0.3 mm</text>
+      <text x="888" y="352" text-anchor="middle" font-size="13" fill="var(--muted)" font-style="italic">30 cm</text>
+      <text x="30" y="386" font-weight="700" fill="var(--muted)" font-style="italic">Techniques</text>
+      <rect x="232.0" y="372" width="246.0" height="26" rx="13" fill="#fff" stroke="#6a3fd4" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <text x="355.0" y="390" text-anchor="middle" fill="#6a3fd4" font-weight="700" font-size="14">attosecond spectroscopy</text>
+      <rect x="478.0" y="372" width="410.0" height="26" rx="13" fill="#fff" stroke="#0a86c7" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <text x="683.0" y="390" text-anchor="middle" fill="#0a86c7" font-weight="700" font-size="14">femtosecond pump–probe / transient absorption</text>
+      <rect x="642.0" y="408" width="328.0" height="26" rx="13" fill="#fff" stroke="#13895f" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <text x="806.0" y="426" text-anchor="middle" fill="#13895f" font-weight="700" font-size="14">time-resolved fluorescence</text>
+      </g></svg></div>
+      <figcaption>Each bar spans the typical time range of a process after light absorption, from electron motion in attoseconds to fluorescence in nanoseconds; dashed bars show the techniques that resolve them. Light travels only 0.3 nm in one attosecond. Electroabsorption, Stark fluorescence and TD-DFT tell how much charge moves on excitation; ultrafast and attosecond spectroscopy show how fast it moves. Ranges are approximate.</figcaption>
+    </figure>
+
+    <div class="phd rv">
+      <div class="eyebrow" style="margin-bottom:10px"><span class="dot"></span><span>Open to Ph.D. positions</span></div>
+      <h3>Ph.D. interests</h3>
+      <p style="max-width:820px">I am looking for a Ph.D. position in physical chemistry or chemical physics where I can study charge- and energy-transfer processes in real time with ultrafast and attosecond spectroscopy, supported by excited-state calculations. I want to watch charge-transfer states form, separate and decay, and connect these dynamics to the design of better materials for solar energy conversion.</p>
+      <div class="cols">
+        <div><small>Questions</small><p>How fast do CT states form, and what decides whether they separate or recombine?</p></div>
+        <div><small>Methods to learn</small><p>Femtosecond transient absorption, time-resolved fluorescence, attosecond pulse techniques, non-adiabatic excited-state dynamics.</p></div>
+        <div><small>What I bring</small><p>Field-modulated spectroscopy, lock-in detection, DFT/TD-DFT, quantitative spectral analysis in Python, and four years of laboratory research.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience" class="band">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">06 · Education &amp; experience</div>
+      <h2>Academic path</h2>
+    </div>
+    <div class="tl read rv">
+      <div class="tli now">
+        <div class="when">Oct 2026 – present</div>
+        <h3>M.Sc., Chemical and Biological Engineering (MEXT Scholar)</h3>
+        <div class="where">Photophysical Chemistry Laboratory, Muroran Institute of Technology, Hokkaido, Japan</div>
+        <ul>
+          <li>Current study: BOPHY–BODIPY dyad · electroabsorption spectroscopy · energy/charge transfer</li>
+          <li>Excited-state electronic structure and charge-transfer states of luminescent non-fullerene acceptors</li>
+          <li>Electroabsorption, Stark fluorescence, UV–Vis absorption and fluorescence spectroscopy</li>
+          <li>DFT and TD-DFT calculations of frontier orbitals, excited states and dipole moments</li>
+        </ul>
+      </div>
+      <div class="tli">
+        <div class="when">Mar 2026</div>
+        <h3>B.Sc., Petroleum and Mining Engineering</h3>
+        <div class="where">Jashore University of Science and Technology (JUST), Bangladesh</div>
+        <ul><li>CGPA 3.63 / 4.00, ranked 3rd in class</li><li>Thesis: Geochemistry of Core Sediments in the Southwestern Bengal Basin, Bangladesh</li></ul>
+      </div>
+      <div class="tli">
+        <div class="when">Apr 2022 – Mar 2026</div>
+        <h3>Research Assistant</h3>
+        <div class="where">Geochemistry Laboratory, Dept. of Petroleum and Mining Engineering, JUST</div>
+        <ul><li>Analytical chemistry of sediments: major, trace and rare-earth elements</li><li>Two journal articles and one first-author manuscript under review</li></ul>
+      </div>
+      <div class="tli" style="padding-bottom:0">
+        <div class="when">Jun – Jul 2023</div>
+        <h3>Visiting Research Student</h3>
+        <div class="where">State Key Laboratory of Marine Geology, Tongji University, Shanghai, China</div>
+        <ul><li>Elemental analysis by ICP-AES, total organic carbon and grain-size measurements on marine sediments</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PUBLICATIONS ============ -->
+<section id="publications">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">07 · Publications &amp; presentations</div>
+      <h2>Research output</h2>
+      <p class="sub">From my earlier research in analytical geochemistry, where I learned to plan measurements, handle data quantitatively and write for peer review.</p>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><b data-count="2">2</b><span>Journal articles</span></div>
+      <div class="stat"><b data-count="1">1</b><span>First-author manuscript under review</span></div>
+      <div class="stat"><b data-count="13">13</b><span>Conference presentations</span></div>
+    </div>
+    <div class="filters rv"><div class="seg" id="pubSeg"><button class="on" data-p="all">All</button><button data-p="j">Journal articles</button><button data-p="r">Under review</button><button data-p="c">Conferences</button></div></div>
+    <div id="pubs" class="rv">
+      <div class="pub" data-k="j"><div class="yr">2025</div><div><div class="t">Geochemistry of core sediments from the southeast coast of Bangladesh: Constraints on chemical weathering, paleoenvironmental conditions, provenance, and tectonic setting.</div><div class="a">Hossain, H. M. Z., Hossain, A. A., <u>Islam, M. A.</u>, Liu, Z., &amp; Yu, M.</div><div class="v">Geological Journal</div><span class="type j">Journal article</span></div></div>
+      <div class="pub" data-k="j"><div class="yr">2024</div><div><div class="t">Quartz grain surface features and mineralogy of sediments in the Sundarbans Forest site, Bangladesh: Constraints on the depositional environment and provenance.</div><div class="a">Hossain, H. M. Z., <u>Islam, M. A.</u>, Al Hossain, A., Armstrong-Altrin, J. S., &amp; Nipa, F. Y.</div><div class="v">Arabian Journal of Geosciences, 17, 314</div><span class="type j">Journal article</span></div></div>
+      <div class="pub" data-k="r"><div class="yr">—</div><div><div class="t">Geochemical signatures on provenance, tectonic setting, chemical weathering, and paleoclimate in continental shelf sediments, southwestern Bangladesh.</div><div class="a"><u>Islam, M. A.</u>, Hossain, H. M. Z., Liu, Z., &amp; Yu, M.</div><span class="type r">First author · under review</span></div></div>
+      <div class="pub" data-k="c"><div class="yr">2026</div><div><div class="t">Paleoclimate-driven monsoon and redox variability in the Sundarbans (GBM Delta): Multi-proxy geochemical core record.</div><div class="a"><u>Islam, M. A.</u>, &amp; Hossain, H. M. Z.</div><div class="v">Oral presentation, Bangladesh National Seminar 2026, Geological Survey of Bangladesh</div><span class="type c">Conference · oral</span></div></div>
+      <div class="pub" data-k="c"><div class="yr">2025</div><div><div class="t">High-resolution geochemical fingerprinting of coastal core sediments from the Sundarbans Deltaic Front, Bangladesh.</div><div class="a"><u>Islam, M. A.</u>, Hossain, H. M. Z., Liu, Z., Yu, M., &amp; Alsakir, M.</div><div class="v">Oral presentation, ICGSDG-2025</div><span class="type c">Conference · oral</span></div></div>
+      <div class="pub" data-k="c"><div class="yr">2025</div><div><div class="t">Evaluation of trace and rare-earth elements in core sediments from the Sundarbans coastal area of Bangladesh.</div><div class="a"><u>Islam, M. A.</u>, Hossain, H. M. Z., Hossain, A. A., Liu, Z., Yu, M., Sultana, R., Ananna, U. A., &amp; Hossain, S.</div><div class="v">Oral presentation, 3rd National Seminar on Geology for Sustainable Development, Planning and Climate Resilient Bangladesh, CIRDAP, Dhaka, 3–4 May 2025</div><span class="type c">Conference · oral</span></div></div>
+      <div class="pub" data-k="c"><div class="yr">2024</div><div><div class="t">Geochemistry of core sediments from the southeast coast of Bangladesh: Implications for provenance and chemical weathering intensity.</div><div class="a">Hossain, H. M. Z., Hossain, A. A., <u>Islam, M. A.</u>, Liu, Z., Yu, M., &amp; Zheng, C.</div><div class="v">EGU General Assembly 2024, Vienna, Austria · <a href="https://doi.org/10.5194/egusphere-egu24-951" target="_blank" rel="noopener">doi:10.5194/egusphere-egu24-951</a></div><span class="type c">Conference</span></div></div>
+    </div>
+    <p class="muted rv" style="margin-top:22px;font-size:14.5px">Full list on <a href="https://scholar.google.com/citations?user=Xc_8dxcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://www.researchgate.net/profile/Md-Islam-2297" target="_blank" rel="noopener">ResearchGate</a>.</p>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="band">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">08 · Skills</div>
+      <h2>Skills, awards and activities</h2>
+    </div>
+    <div class="skills rv">
+      <div class="card"><h3><i style="background:var(--accent)"></i>Spectroscopy</h3>
+        <span class="chip">Electroabsorption (EA)</span><span class="chip">Stark fluorescence (SF)</span><span class="chip">UV–Vis absorption</span><span class="chip">Steady-state fluorescence</span><span class="chip">Lock-in detection</span><span class="chip">Liptay analysis</span></div>
+      <div class="card"><h3><i style="background:var(--violet)"></i>Computational chemistry</h3>
+        <span class="chip">DFT geometry optimisation</span><span class="chip">TD-DFT excited states</span><span class="chip">Frontier orbitals (HOMO/LUMO)</span><span class="chip">Natural transition orbitals</span><span class="chip">Hole–electron / CT analysis</span><span class="chip">PCM solvation</span><span class="chip">Simulated UV–Vis spectra</span></div>
+      <div class="card"><h3><i style="background:var(--emit)"></i>Data analysis</h3>
+        <span class="chip">Python (machine learning, data science)</span><span class="chip">MATLAB</span><span class="chip">Origin Pro</span><span class="chip">IBM SPSS</span></div>
+      <div class="card"><h3><i style="background:var(--ct)"></i>Analytical instruments &amp; software</h3>
+        <span class="chip">ICP-AES</span><span class="chip">TOC/TN analyzer</span><span class="chip">Grain size analyzer</span><span class="chip">SEM</span><span class="chip">ArcGIS</span><span class="chip">QGIS</span><span class="chip">Petrel</span><span class="chip">AutoCAD</span><span class="chip">Photoshop</span><span class="chip">Illustrator</span><span class="chip">MS Office</span></div>
+    </div>
+    <div class="grid3 rv" style="margin-top:22px">
+      <div class="card"><h3 style="margin-bottom:10px">Awards &amp; scholarships</h3><ul class="list-clean">
+        <li><b>MEXT Scholarship</b>, Japanese Government, 2026</li>
+        <li><b>University Internal Scholarship</b>, JUST, 2024 and 2025</li>
+        <li><b>Ranked 3rd</b> in B.Sc. class, CGPA 3.63 / 4.00</li></ul></div>
+      <div class="card"><h3 style="margin-bottom:10px">Training</h3><ul class="list-clean">
+        <li><b>Industrial Trainee</b>, Training Institute for Chemical Industries (BCIC), Sep–Oct 2025</li>
+        <li><b>Machine Learning with Python</b>, EDGE Digital Skills Training, Nov 2024 – Feb 2025</li>
+        <li><b>Research training</b> on weathering signals in the East Asian continental margin, JUST, May 2025</li></ul></div>
+      <div class="card"><h3 style="margin-bottom:10px">Leadership</h3><ul class="list-clean">
+        <li><b>Organizing Secretary</b>, JUST SPE Student Chapter: logistics for an international conference with 300+ participants</li>
+        <li><b>Publication Secretary</b>, JUST ResearchOrbit Society</li>
+        <li><b>Executive Member</b>, JUST Research Society; Unnotomomoshir (flood relief)</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">09 · Contact</div>
+      <h2>Let's talk science</h2>
+      <p class="sub">Questions about my research, a Ph.D. opening, or a possible collaboration? I usually reply within two working days.</p>
+    </div>
+    <div class="contact rv">
+      <div class="card">
+        <form id="cform" onsubmit="return false">
+          <div class="row">
+            <label>Your name<input type="text" id="cn" autocomplete="name" required></label>
+            <label>Your email<input type="email" id="ce" autocomplete="email" required></label>
+          </div>
+          <div class="row">
+            <label>Institution (optional)<input type="text" id="ci" autocomplete="organization"></label>
+            <label>Topic<select id="ct"><option>Ph.D. position</option><option>Research question</option><option>Collaboration</option><option>Other</option></select></label>
+          </div>
+          <label>Message<textarea id="cm" required></textarea></label>
+          <div class="cta">
+            <button class="btn solid" id="sendBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>Open in email app</button>
+            <button class="btn ghost" id="copyMsg" type="button">Copy message</button>
+          </div>
+          <p class="muted" style="font-size:15px;margin:14px 0 0">The message opens in your own email app, addressed to me. Nothing is stored on this site.</p>
+        </form>
+      </div>
+      <div class="card cinfo">
+        <dl>
+          <dt>Email</dt><dd><a href="mailto:aminul.ac@yahoo.com">aminul.ac@yahoo.com</a></dd>
+          <dt>Laboratory</dt><dd>Photophysical Chemistry Laboratory, Muroran Institute of Technology</dd>
+          <dt>Location</dt><dd>Muroran, Hokkaido, Japan</dd>
+          <dt>Profiles</dt><dd><a href="https://scholar.google.com/citations?user=Xc_8dxcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://www.researchgate.net/profile/Md-Islam-2297" target="_blank" rel="noopener">ResearchGate</a> · <a href="https://www.linkedin.com/in/md-aminul-islam-40bb31438/" target="_blank" rel="noopener">LinkedIn</a></dd>
+        </dl>
+        <div class="sig" id="sig">
+          <b style="font-family:var(--display);font-size:17px">Md Aminul Islam</b><br>
+          M.Sc. Researcher &amp; MEXT Scholar<br>
+          Photophysical Chemistry Laboratory<br>
+          Chemical and Biological Engineering, Muroran Institute of Technology, Hokkaido, Japan
+          <div class="bar"></div>
+          <span class="muted">EA &amp; Stark fluorescence spectroscopy · DFT/TD-DFT · Energy/charge transfer</span><br>
+          aminul.ac@yahoo.com · md-aminulislam.github.io
+        </div>
+        <button class="btn ghost" id="copySig" type="button" style="margin-top:12px">Copy email signature</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap in">
+    <div><b style="color:#eef2fc;font-family:var(--display);font-size:16px">Md Aminul Islam</b><br>Photophysical Chemistry Laboratory · Muroran Institute of Technology</div>
+    <div>Updated December 2026 · <a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+<button class="iconbtn" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var root=document.documentElement;
+root.classList.remove('no-js');root.classList.add('js');
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(s,c){return (c||document).querySelector(s)}
+function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
+function cssv(n){return getComputedStyle(root).getPropertyValue(n).trim()}
+
+/* ---------- theme ---------- */
+var moon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+var sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+var stored=null;try{stored=localStorage.getItem('mai-theme')}catch(e){}
+var theme=stored||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+var redrawers=[];
+function applyTheme(t){theme=t;root.setAttribute('data-theme',t);$('#themeBtn').innerHTML=t==='dark'?sun:moon;redrawers.forEach(function(f){f()})}
+applyTheme(theme);
+$('#themeBtn').addEventListener('click',function(){var t=theme==='dark'?'light':'dark';try{localStorage.setItem('mai-theme',t)}catch(e){}applyTheme(t)});
+
+/* ---------- nav, progress, menu ---------- */
+var nav=$('#nav'),prog=$('#progress'),toTop=$('#toTop'),links=$('#links'),menuBtn=$('#menuBtn');
+var secIds=['research','computation','photophysics','methods','interests','experience','publications','contact'];
+function onScroll(){
+  var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.width=(h>0?y/h*100:0)+'%';
+  nav.classList.toggle('solid',y>40);
+  toTop.classList.toggle('show',y>900);
+  var cur=null;secIds.forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<140)cur=id});
+  $$('.links a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)});
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+menuBtn.addEventListener('click',function(){var o=links.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
+$$('.links a').forEach(function(a){a.addEventListener('click',function(){links.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')})});
+toTop.addEventListener('click',function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+
+/* ---------- reveal + counters ---------- */
+function countUp(el){var n=+el.getAttribute('data-count'),t0=null;if(reduce){el.textContent=n;return}
+  function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');$$('[data-count]',e.target).forEach(countUp);io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.06});
+  $$('.rv').forEach(function(el){io.observe(el)});
+}else{$$('.rv').forEach(function(el){el.classList.add('in')})}
+
+/* ---------- typer ---------- */
+(function(){
+  var el=$('#typed'),words=['BOPHY–BODIPY dyad','electroabsorption spectroscopy','Stark fluorescence','DFT / TD-DFT excited states','energy & charge transfer'];
+  if(reduce)return;var wi=0,ci=words[0].length,del=true,wait=1600;
+  function tick(){var w=words[wi];
+    if(wait>0){wait-=60;return setTimeout(tick,60)}
+    if(del){ci--;if(ci<=0){del=false;wi=(wi+1)%words.length}}
+    else{ci++;if(ci>=words[wi].length){del=true;wait=1800}}
+    el.textContent=words[wi].slice(0,Math.max(0,ci));setTimeout(tick,del?28:55)}
+  setTimeout(tick,1200);
+})();
+
+/* ---------- hero: photophysics scene around the portrait ---------- */
+(function(){
+  var cv=$('#field'),cx=cv.getContext('2d'),hero=cv.parentNode,W,H,dpr,P=[],run=true,mx=0,my=0;
+  var TF='"Times New Roman",Times,serif';
+  function wl(l){var r=0,g=0,b=0;if(l<440){r=-(l-440)/60;b=1}else if(l<490){g=(l-440)/50;b=1}else if(l<510){g=1;b=-(l-510)/20}else if(l<580){r=(l-510)/70;g=1}else if(l<645){r=1;g=-(l-645)/65}else{r=1}
+    var f=l<420?.4+.6*(l-380)/40:l>700?.4+.6*(750-l)/50:1;f=Math.max(.35,f);return [Math.round(255*Math.pow(r*f,.8)),Math.round(255*Math.pow(g*f,.8)),Math.round(255*Math.pow(b*f,.8))]}
+  function rgba(c,a){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'}
+  // stylised BODIPY-like skeleton (5-6-5) with meso-phenyl, in unit coordinates
+  var SK=(function(){var L=[],pts=[];function ring(x0,y0,n,R,st){var v=[];for(var k=0;k<n;k++){var a=(st+k*360/n)*Math.PI/180;v.push([x0+R*Math.cos(a),y0+R*Math.sin(a)])}for(k=0;k<n;k++)L.push([v[k],v[(k+1)%n]]);return v}
+    ring(0,0,6,1.4,90);ring(-2.175,0,5,1.191,180);ring(2.175,0,5,1.191,0);
+    L.push([[0,1.4],[-.9,2.2]]);L.push([[0,1.4],[.9,2.2]]);
+    pts=[[0,1.4,'B'],[-1.212,.7,'N'],[1.212,.7,'N'],[-.9,2.2,'F'],[.9,2.2,'F']];return {L:L,pts:pts}})();
+  var photons=[],events=[],ripples=[],flash=0,pc={x:0,y:0,R:100},spec=null,marks=[];
+  function size(){var r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(Math.min(60,W*H/22000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,r:Math.random()*1.3+.4,c:wl(400+Math.random()*300),ph:Math.random()*6.28});locate()}
+  function locate(){var hr=cv.getBoundingClientRect(),p=$('.portrait').getBoundingClientRect(),f=$('.facts').getBoundingClientRect();
+    pc={x:p.left-hr.left+p.width/2,y:p.top-hr.top+p.height/2,R:p.width/2+14};
+    var top=p.bottom-hr.top+34,base=f.top-hr.top-26;
+    spec=(W>=900&&base-top>80)?{x0:pc.x-pc.R*1.55,x1:Math.min(W-20,pc.x+pc.R*1.55),base:base,h:Math.min(120,base-top)}:null}
+  size();addEventListener('resize',size);setTimeout(locate,400);
+  hero.addEventListener('mousemove',function(e){var r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/W-.5;my=(e.clientY-r.top)/H-.5});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){run=e[0].isIntersecting;if(run&&!reduce)requestAnimationFrame(draw)}).observe(cv);
+  function launch(){var a=(-150+Math.random()*120)*Math.PI/180;// from upper/right side
+    if(W<900)a=(-170+Math.random()*160)*Math.PI/180;
+    var d=Math.max(W,H)*.75,l=400+Math.random()*80;
+    photons.push({x:pc.x+Math.cos(a)*d*.9+((W<900)?0:pc.R*.3),y:pc.y+Math.sin(a)*d*.6,tx:pc.x,ty:pc.y,l:l,c:wl(l),ph:0,k:'in',sp:2.6+Math.random()*1.2,life:1})}
+  function absorb(p){flash=1;var ang=Math.atan2(p.y-pc.y,p.x-pc.x);ripples.push({x:pc.x+Math.cos(ang)*pc.R,y:pc.y+Math.sin(ang)*pc.R,r:4,a:.9,c:p.c});marks.push({l:p.l,t:1,em:false});
+    var delay=500+Math.random()*900;// excited-state lifetime
+    if(Math.random()<.78){var lo=p.l+70+Math.random()*90;events.push({t:performance.now()+delay,f:function(){var a2=Math.random()*6.283;
+      photons.push({x:pc.x+Math.cos(a2)*pc.R,y:pc.y+Math.sin(a2)*pc.R,dx:Math.cos(a2),dy:Math.sin(a2),l:lo,c:wl(lo),ph:0,k:'out',sp:2.4,life:1});marks.push({l:lo,t:1,em:true});flash=Math.max(flash,.6)}})}
+    else events.push({t:performance.now()+delay,f:function(){ripples.push({x:pc.x,y:pc.y,r:pc.R,a:.45,c:[255,140,80],heat:1})}})}
+  function packet(p){var dx,dy;if(p.k==='in'){dx=p.tx-p.x;dy=p.ty-p.y;var m=Math.hypot(dx,dy)||1;dx/=m;dy/=m}else{dx=p.dx;dy=p.dy}
+    var nx=-dy,ny=dx,lam=p.l/28,Lh=lam*3.2,A=7;cx.beginPath();
+    for(var s=-Lh;s<=Lh;s+=1.5){var env=Math.exp(-(s*s)/(Lh*Lh*.35)),o=A*env*Math.sin(2*Math.PI*s/lam-p.ph),X=p.x+dx*s+nx*o,Y=p.y+dy*s+ny*o;s===-Lh?cx.moveTo(X,Y):cx.lineTo(X,Y)}
+    cx.strokeStyle=rgba(p.c,.25*p.life);cx.lineWidth=6;cx.stroke();cx.strokeStyle=rgba(p.c,.95*p.life);cx.lineWidth=1.8;cx.stroke();
+    var g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,18);g.addColorStop(0,rgba(p.c,.35*p.life));g.addColorStop(1,rgba(p.c,0));cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,18,0,6.283);cx.fill()}
+  function gauss(x,m,s){return Math.exp(-(x-m)*(x-m)/(2*s*s))}
+  function A(l){return gauss(l,488,17)+.42*gauss(l,458,20)+.18*gauss(l,400,25)}
+  function E(l){return gauss(l,540,19)+.45*gauss(l,575,24)}
+  function spectra(t){if(!spec)return;var s=spec,X=function(l){return s.x0+(l-380)/(740-380)*(s.x1-s.x0)},br=1+.04*Math.sin(t*1.6);
+    var grad=cx.createLinearGradient(X(380),0,X(740),0);for(var l=380;l<=740;l+=20)grad.addColorStop((l-380)/360,rgba(wl(l),1));
+    [[A,'absorption',488],[E,'fluorescence',540]].forEach(function(o,k){cx.beginPath();cx.moveTo(X(380),s.base);for(var l=380;l<=740;l+=3)cx.lineTo(X(l),s.base-o[0](l)*s.h*.82*br);cx.lineTo(X(740),s.base);cx.closePath();
+      cx.globalAlpha=k?.30:.22;cx.fillStyle=grad;cx.fill();cx.globalAlpha=1;cx.beginPath();for(l=380;l<=740;l+=3){var y=s.base-o[0](l)*s.h*.82*br;l===380?cx.moveTo(X(l),y):cx.lineTo(X(l),y)}
+      cx.strokeStyle=k?'rgba(255,230,190,.85)':'rgba(200,210,255,.85)';cx.lineWidth=1.6;if(k)cx.setLineDash([]);else cx.setLineDash([5,4]);cx.stroke();cx.setLineDash([]);
+      cx.font='italic 15px '+TF;cx.fillStyle='rgba(225,232,255,.85)';cx.textAlign='center';cx.fillText(o[1],X(k?640:410),s.base-s.h*.42)});
+    // Stokes shift
+    var yS=s.base-s.h*.98;cx.strokeStyle='rgba(230,236,255,.6)';cx.lineWidth=1;cx.beginPath();cx.moveTo(X(488),yS+8);cx.lineTo(X(488),yS);cx.lineTo(X(540),yS);cx.lineTo(X(540),yS+8);cx.stroke();
+    cx.font='13px '+TF;cx.fillStyle='rgba(230,236,255,.75)';cx.fillText('Stokes shift',X(514),yS-6);
+    cx.strokeStyle='rgba(230,236,255,.35)';cx.beginPath();cx.moveTo(s.x0,s.base+.5);cx.lineTo(s.x1,s.base+.5);cx.stroke();
+    cx.fillStyle=grad;cx.fillRect(X(380),s.base+3,X(740)-X(380),3);
+    cx.font='12px '+TF;cx.fillStyle='rgba(200,210,240,.65)';[400,500,600,700].forEach(function(l){cx.fillText(l+' nm',X(l),s.base+21)});cx.textAlign='start';
+    marks.forEach(function(m){var x=X(m.l),y=s.base-(m.em?E(m.l):A(m.l))*s.h*.82*br,c=wl(m.l);var g=cx.createRadialGradient(x,y,0,x,y,16);g.addColorStop(0,rgba([255,255,255],.9*m.t));g.addColorStop(.3,rgba(c,.8*m.t));g.addColorStop(1,rgba(c,0));cx.fillStyle=g;cx.beginPath();cx.arc(x,y,16,0,6.283);cx.fill();
+      cx.strokeStyle=rgba(c,.5*m.t);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x,s.base);cx.stroke()})}
+  function levels(t){// small Jablonski diagram, top-right of the scene
+    if(W<900)return;var x0=Math.min(W-170,pc.x+pc.R+40),y0=Math.max(90,pc.y-pc.R-30),w=120,h=190;if(x0+w>W-8)return;
+    cx.save();cx.globalAlpha=.85;cx.font='14px '+TF;cx.fillStyle='rgba(220,228,255,.85)';cx.strokeStyle='rgba(220,228,255,.7)';cx.lineWidth=1.6;
+    var yS0=y0+h,yS1=y0+24,yT1=y0+100,yCT=y0+62;
+    [[yS0,'S₀',0,w],[yS1,'S₁',0,w*.55],[yT1,'T₁',w*.62,w],[yCT,'CT',w*.62,w]].forEach(function(L){cx.strokeStyle=L[1]==='CT'?'rgba(255,150,100,.9)':L[1]==='T₁'?'rgba(180,150,255,.9)':'rgba(220,228,255,.75)';cx.beginPath();cx.moveTo(x0+L[2],L[0]);cx.lineTo(x0+L[3],L[0]);cx.stroke();cx.fillText(L[1],x0+L[3]+6,L[0]+5)});
+    for(var v=1;v<4;v++){cx.strokeStyle='rgba(220,228,255,.18)';cx.beginPath();cx.moveTo(x0,yS1-v*5);cx.lineTo(x0+w*.55,yS1-v*5);cx.stroke()}
+    var ph=(t*0.35)%1;cx.lineWidth=2.2;
+    if(ph<.5){var q=ph/.5;cx.strokeStyle='rgba(120,140,255,'+(1-q*.6)+')';cx.beginPath();cx.moveTo(x0+16,yS0);cx.lineTo(x0+16,yS0-(yS0-yS1+12)*Math.min(1,q*1.6));cx.stroke()}
+    else{q=(ph-.5)/.5;cx.strokeStyle='rgba(90,230,170,'+(1-q*.6)+')';cx.beginPath();cx.moveTo(x0+40,yS1);cx.lineTo(x0+40,yS1+(yS0-yS1)*Math.min(1,q*1.6));cx.stroke();
+      cx.strokeStyle='rgba(255,150,100,'+(1-q)+')';cx.beginPath();cx.moveTo(x0+w*.55,yS1);cx.quadraticCurveTo(x0+w*.62,yS1,x0+w*.66,yCT);cx.stroke()}
+    cx.font='italic 12px '+TF;cx.fillStyle='rgba(200,210,240,.7)';cx.fillText('hν',x0+20,yS0-70);cx.fillText('Jablonski diagram',x0+30,yS0+22);cx.restore()}
+  var t=0,last=0,next=0;
+  function draw(now){now=now||performance.now();var dt=Math.min(50,now-(last||now));last=now;t+=dt/1000;
+    cx.clearRect(0,0,W,H);
+    // particles
+    for(var i=0;i<P.length;i++){var p=P[i];if(!reduce){p.x+=p.vx;p.y+=p.vy}if(p.x<-5)p.x=W+5;if(p.x>W+5)p.x=-5;if(p.y<-5)p.y=H+5;if(p.y>H+5)p.y=-5;
+      cx.fillStyle=rgba(p.c,.35+.35*Math.sin(t*2+p.ph));cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}
+    // molecule skeleton behind the portrait
+    var S=pc.R*.42,rot=t*.05+mx*.3;cx.save();cx.translate(pc.x+mx*16,pc.y+my*16+pc.R*.2);cx.rotate(rot);cx.lineCap='round';
+    SK.L.forEach(function(l){cx.strokeStyle='rgba(150,165,255,.16)';cx.lineWidth=8;cx.beginPath();cx.moveTo(l[0][0]*S,l[0][1]*S);cx.lineTo(l[1][0]*S,l[1][1]*S);cx.stroke();cx.strokeStyle='rgba(205,215,255,.45)';cx.lineWidth=1.6;cx.stroke()});
+    cx.font='bold 16px '+TF;cx.textAlign='center';SK.pts.forEach(function(q){cx.fillStyle='#060a17';cx.beginPath();cx.arc(q[0]*S,q[1]*S,11,0,6.283);cx.fill();cx.fillStyle=q[2]==='B'?'#ffb0c4':q[2]==='N'?'#9db4ff':'#9fe8ae';cx.fillText(q[2],q[0]*S,q[1]*S+5)});cx.restore();cx.textAlign='start';
+    // excitation rings
+    for(var k=0;k<3;k++){var rr=pc.R+10+k*16+((t*14)%16);cx.strokeStyle='rgba(140,160,255,'+(.10-.03*k)+')';cx.lineWidth=1;cx.setLineDash([2,6]);cx.beginPath();cx.arc(pc.x,pc.y,rr,0,6.283);cx.stroke()}cx.setLineDash([]);
+    if(flash>0){var g=cx.createRadialGradient(pc.x,pc.y,pc.R*.85,pc.x,pc.y,pc.R*1.45);g.addColorStop(0,'rgba(140,200,255,'+(.55*flash)+')');g.addColorStop(1,'rgba(140,200,255,0)');cx.fillStyle=g;cx.beginPath();cx.arc(pc.x,pc.y,pc.R*1.45,0,6.283);cx.fill();flash=Math.max(0,flash-dt/700)}
+    spectra(t);levels(t);
+    cx.globalCompositeOperation='lighter';
+    ripples=ripples.filter(function(r){r.r+=dt*(r.heat?.05:.12);r.a-=dt/(r.heat?1600:900);if(r.a<=0)return false;cx.strokeStyle=rgba(r.c,r.a);cx.lineWidth=r.heat?2:1.5;cx.beginPath();cx.arc(r.x,r.y,r.r,0,6.283);cx.stroke();return true});
+    photons=photons.filter(function(p){p.ph+=dt*.012;
+      if(p.k==='in'){var dx=p.tx-p.x,dy=p.ty-p.y,d=Math.hypot(dx,dy);if(d<=pc.R+4){absorb(p);return false}p.x+=dx/d*p.sp*dt/16;p.y+=dy/d*p.sp*dt/16}
+      else{p.x+=p.dx*p.sp*dt/16;p.y+=p.dy*p.sp*dt/16;if(p.x<-60||p.x>W+60||p.y<-60||p.y>H+60)return false}
+      packet(p);return true});
+    cx.globalCompositeOperation='source-over';
+    marks=marks.filter(function(m){m.t-=dt/1800;return m.t>0});
+    var nowp=performance.now();events=events.filter(function(e){if(nowp>=e.t){e.f();return false}return true});
+    if(now>next&&photons.length<7){launch();next=now+900+Math.random()*1300}
+    if(run&&!reduce)requestAnimationFrame(draw);
+  }
+  if(reduce){locate();launch();photons[0].x=pc.x+pc.R*1.6;photons[0].y=pc.y-pc.R*.9;draw()}else requestAnimationFrame(draw);
+})();
+
+/* ---------- molecule viewer ---------- */
+(function(){
+  var cv=$('#mol'),stage=$('#stage'),cx=cv.getContext('2d');
+  var A=[],B=[];
+  function add(x,y,z,el,u){for(var i=0;i<A.length;i++){var a=A[i];if(Math.hypot(a.x-x,a.y-y,a.z-z)<.25)return i}A.push({x:x,y:y,z:z,el:el,u:u});return A.length-1}
+  function bond(i,j){if(i===j)return;for(var k=0;k<B.length;k++){if((B[k][0]===i&&B[k][1]===j)||(B[k][0]===j&&B[k][1]===i))return}B.push([i,j])}
+  function ring(cx0,cy0,n,R,st,u,tf){var ids=[];for(var k=0;k<n;k++){var an=(st+k*360/n)*Math.PI/180,x=cx0+R*Math.cos(an),y=cy0+R*Math.sin(an),z=0;if(tf){var r=tf(x,y,z);x=r[0];y=r[1];z=r[2]}ids.push(add(x,y,z,'C',u))}for(k=0;k<n;k++)bond(ids[k],ids[(k+1)%n]);return ids}
+  function at(x,y){for(var i=0;i<A.length;i++)if(Math.hypot(A[i].x-x,A[i].y-y)<.25&&Math.abs(A[i].z)<.3)return i;return -1}
+  var Rh=1.4,Rp=1.191;
+  // acceptor (BODIPY-like 5-6-5)
+  ring(0,0,6,Rh,90,'A');ring(-2.175,0,5,Rp,180,'A');ring(2.175,0,5,Rp,0,'A');
+  A[at(0,-1.4)].el='B';A[at(-1.212,-.7)].el='N';A[at(1.212,-.7)].el='N';
+  var bA=at(0,-1.4);bond(bA,add(0,-2.15,1.15,'F','A'));bond(bA,add(0,-2.15,-1.15,'F','A'));
+  // twisted phenyl linker
+  var th=62*Math.PI/180;
+  var ph=ring(0,4.28,6,Rh,90,'L',function(x,y,z){return [x*Math.cos(th),y,-x*Math.sin(th)]});
+  bond(at(0,1.4),add(0,2.88,0,'C','L'));
+  // donor (BOPHY-like 5-6-6-5)
+  var yc=8.56;
+  ring(0,yc,6,Rh,90,'D');ring(2.425,yc,6,Rh,90,'D');ring(-2.175,yc,5,Rp,180,'D');ring(4.6,yc,5,Rp,0,'D');
+  bond(add(0,5.68,0,'C','L'),add(0,7.16,0,'C','D'));
+  var b1=at(0,yc+1.4),b2=at(2.425,yc-1.4);A[b1].el='B';A[b2].el='B';
+  A[at(-1.212,yc+.7)].el='N';A[at(1.212,yc+.7)].el='N';A[at(1.212,yc-.7)].el='N';A[at(3.637,yc-.7)].el='N';
+  bond(b1,add(0,yc+2.15,1.15,'F','D'));bond(b1,add(0,yc+2.15,-1.15,'F','D'));
+  bond(b2,add(2.425,yc-2.15,1.15,'F','D'));bond(b2,add(2.425,yc-2.15,-1.15,'F','D'));
+  // hydrogens on 2-connected carbons
+  var deg=A.map(function(){return []});B.forEach(function(b){deg[b[0]].push(b[1]);deg[b[1]].push(b[0])});
+  var nH=A.length;
+  for(var i=0;i<nH;i++){if(A[i].el!=='C'||deg[i].length!==2)continue;var a=A[i],p=A[deg[i][0]],q=A[deg[i][1]];
+    var dx=2*a.x-p.x-q.x,dy=2*a.y-p.y-q.y,dz=2*a.z-p.z-q.z,l=Math.hypot(dx,dy,dz)||1;
+    bond(i,add(a.x+dx/l*1.02,a.y+dy/l*1.02,a.z+dz/l*1.02,'H',a.u))}
+  // centre and rotate so the long axis is horizontal
+  var mx=0,my=0;A.forEach(function(a){mx+=a.x;my+=a.y});mx/=A.length;my/=A.length;
+  A.forEach(function(a){var x=a.x-mx,y=a.y-my;a.x=y;a.y=-x;a.ox=x;a.oy=y});
+  var nrm={A:[0,0,1],D:[0,0,1],L:[0,0,0]};
+  var nL=[Math.sin(th),0,Math.cos(th)];nrm.L=[0,-nL[0],nL[2]];// after axis swap
+  // orbital coefficients (illustrative)
+  A.forEach(function(a){
+    var heavy=a.el!=='H'&&a.el!=='F'&&a.el!=='B';
+    a.homo=0;a.lumo=0;
+    if(heavy&&a.u==='D'){var s=Math.sin(1.25*a.oy+0.9*a.ox+.5);a.homo=(s>=0?1:-1)*(.45+.55*Math.abs(Math.cos(.8*a.oy-a.ox)))}
+    if(heavy&&a.u==='A'){var s2=Math.sin(1.45*a.oy+.3)*Math.cos(.9*a.ox+.2);a.lumo=(s2>=0?1:-1)*(.4+.6*Math.abs(Math.sin(1.1*a.ox+.7)))}
+    if(heavy&&a.u==='L'){a.homo=.16*(a.oy>4.28?1:-1);a.lumo=.13*(a.ox>0?1:-1)}
+  });
+  var mode='geo',rx=-.35,ry=.5,auto=true,drag=null,W=0,H=0,dpr=1,vis=true;
+  var ECOL={C:'#8f98b0',N:'#5b86ff',B:'#ff9db5',F:'#7be08f',H:'#eef1f8'},ERAD={C:.36,N:.36,B:.38,F:.33,H:.2};
+  // hole/electron centroids
+  function centroid(key){var sx=0,sy=0,sz=0,w=0;A.forEach(function(a){var c=a[key]*a[key];sx+=a.x*c;sy+=a.y*c;sz+=a.z*c;w+=c});return [sx/w,sy/w,sz/w]}
+  var cH=centroid('homo'),cE=centroid('lumo'),Dct=Math.hypot(cH[0]-cE[0],cH[1]-cE[1],cH[2]-cE[2]);
+  function size(){var r=stage.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);render()}
+  function rot(p){var x=p[0],y=p[1],z=p[2];var c=Math.cos(ry),s=Math.sin(ry);var x1=x*c+z*s,z1=-x*s+z*c;c=Math.cos(rx);s=Math.sin(rx);var y1=y*c-z1*s,z2=y*s+z1*c;return [x1,y1,z2]}
+  function proj(p,S){var f=40/(40+p[2]);return [W/2+p[0]*S*f,H/2+p[1]*S*f,f]}
+  function blob(x,y,r,col,al){var g=cx.createRadialGradient(x-r*.3,y-r*.35,r*.1,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col+'00');cx.globalAlpha=al;cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,6.283);cx.fill();cx.globalAlpha=1}
+  function sphere(x,y,r,col){var g=cx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,'#ffffff');g.addColorStop(.25,col);g.addColorStop(1,shade(col));cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,6.283);cx.fill()}
+  function shade(h){var n=parseInt(h.slice(1),16),r=(n>>16)*.35,g=(n>>8&255)*.35,b=(n&255)*.35;return 'rgb('+(r|0)+','+(g|0)+','+(b|0)+')'}
+  function render(){
+    if(!W)return;cx.clearRect(0,0,W,H);
+    var S=Math.min(W/17,H/12);var items=[];
+    var P=A.map(function(a){var r=rot([a.x,a.y,a.z]);return {r:r,p:proj(r,S),a:a}});
+    B.forEach(function(b){var p=P[b[0]],q=P[b[1]];items.push({z:(p.r[2]+q.r[2])/2+.01,d:function(){cx.strokeStyle='rgba(205,214,240,.55)';cx.lineWidth=Math.max(1.5,S*.13*p.p[2]);cx.lineCap='round';cx.beginPath();cx.moveTo(p.p[0],p.p[1]);cx.lineTo(q.p[0],q.p[1]);cx.stroke()}})});
+    P.forEach(function(o){var a=o.a;items.push({z:o.r[2],d:function(){sphere(o.p[0],o.p[1],ERAD[a.el]*S*o.p[2]*(mode==='geo'?1:.8),ECOL[a.el])}})});
+    if(mode==='homo'||mode==='lumo'){
+      var key=mode,pos='#7a6cff',neg='#ffb23f';
+      A.forEach(function(a){var c=a[key];if(!c)return;var n=nrm[a.u],m=Math.abs(c),off=.62*m+.15,r=(.55+.5*m);
+        [1,-1].forEach(function(sg){var w=rot([a.x+n[0]*off*sg,a.y+n[1]*off*sg,a.z+n[2]*off*sg]),pp=proj(w,S),col=(c*sg>0)?pos:neg;
+          items.push({z:w[2]-.2,d:function(){blob(pp[0],pp[1],r*S*pp[2],col,.62)}})})});
+    }
+    if(mode==='drho'){
+      A.forEach(function(a){[['homo','#ff5a6e'],['lumo','#38d6f0']].forEach(function(k){var c=a[k[0]];if(!c)return;var w=rot([a.x,a.y,a.z]),pp=proj(w,S),r=(.45+.9*c*c)*S*pp[2];items.push({z:w[2]-.3,d:function(){blob(pp[0],pp[1],r,k[1],.55)}})})});
+    }
+    items.sort(function(a,b){return b.z-a.z});items.forEach(function(it){it.d()});
+    if(mode==='drho'){var h=proj(rot(cH),S),e=proj(rot(cE),S);
+      cx.strokeStyle='#ffffff';cx.fillStyle='#ffffff';cx.lineWidth=2.5;cx.setLineDash([7,5]);cx.beginPath();cx.moveTo(h[0],h[1]);cx.lineTo(e[0],e[1]);cx.stroke();cx.setLineDash([]);
+      var an=Math.atan2(e[1]-h[1],e[0]-h[0]);cx.beginPath();cx.moveTo(e[0],e[1]);cx.lineTo(e[0]-14*Math.cos(an-.4),e[1]-14*Math.sin(an-.4));cx.lineTo(e[0]-14*Math.cos(an+.4),e[1]-14*Math.sin(an+.4));cx.closePath();cx.fill();
+      [[h,'h⁺'],[e,'e⁻']].forEach(function(o){cx.beginPath();cx.arc(o[0][0],o[0][1],6,0,6.283);cx.fill();cx.font='600 14px "Times New Roman",Times,serif';cx.fillText(o[1],o[0][0]+9,o[0][1]-9)});
+      cx.font='600 13px "Times New Roman",Times,serif';cx.fillText('D_CT',(h[0]+e[0])/2-16,(h[1]+e[1])/2-12);
+    }
+    if(mode==='geo'){cx.font='500 12px "Times New Roman",Times,serif';cx.fillStyle='rgba(220,228,255,.8)';cx.textAlign='center';
+      [['donor','D'],['linker','L'],['acceptor','A']].forEach(function(l){var xs=0,n=0,ymax=-1e9,ymin=1e9;P.forEach(function(o){if(o.a.u===l[1]){xs+=o.p[0];n++;ymax=Math.max(ymax,o.p[1]);ymin=Math.min(ymin,o.p[1])}});
+        var y=l[1]==='L'?ymin-12:ymax+22;cx.fillText(l[0],xs/n,Math.min(H-28,y))});cx.textAlign='start'}
+  }
+  var notes={
+    geo:'<b>Structure.</b> A donor unit and an acceptor unit joined by a phenyl linker twisted out of plane. The twist reduces π-overlap between the two halves, the usual design for charge-transfer character. In practice this geometry comes from a DFT optimisation, confirmed as a minimum by a frequency calculation.',
+    homo:'<b>HOMO</b>, the highest occupied orbital, sits on the donor. Indigo and amber are the two phases of the wavefunction; nodes between them set the orbital’s shape and energy.',
+    lumo:'<b>LUMO</b>, the lowest unoccupied orbital, sits on the acceptor. Because HOMO and LUMO barely overlap, a HOMO→LUMO excitation moves charge across the molecule.',
+    drho:'<b>Density difference, S₁ − S₀.</b> Red: where electron density is lost (hole, h⁺). Cyan: where it is gained (electron, e⁻). The arrow joins their centroids; its length is D<sub>CT</sub>.'};
+  var legends={geo:[['#8f98b0','C'],['#5b86ff','N'],['#ff9db5','B'],['#7be08f','F']],homo:[['#7a6cff','+ phase'],['#ffb23f','− phase']],lumo:[['#7a6cff','+ phase'],['#ffb23f','− phase']],drho:[['#ff5a6e','hole'],['#38d6f0','electron']]};
+  function setMode(m){mode=m;$$('#orbSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.m===m)});$('#orbNote').innerHTML=notes[m];
+    $('#molLegend').innerHTML=legends[m].map(function(l){return '<span>'+l[1]+'<i style="background:'+l[0]+'"></i></span>'}).join('');
+    var show=m!=='geo';$('#roL').textContent=show?'0.18':'—';$('#roD').textContent=show?Dct.toFixed(1)+' Å':'—';$('#roM').textContent=show?(4.803*Dct*.6).toFixed(0)+' D':'—';render()}
+  $$('#orbSeg button').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.m)})});
+  stage.addEventListener('pointerdown',function(e){drag=[e.clientX,e.clientY,rx,ry];auto=false;stage.setPointerCapture(e.pointerId)});
+  stage.addEventListener('pointermove',function(e){if(!drag)return;ry=drag[3]+(e.clientX-drag[0])*.01;rx=Math.max(-1.4,Math.min(1.4,drag[2]+(e.clientY-drag[1])*.01));render()});
+  stage.addEventListener('pointerup',function(){drag=null;setTimeout(function(){auto=true},2500)});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(stage);
+  var tt=0;function loop(){if(auto&&vis&&!reduce){tt+=.012;ry+=.006;rx=-.35+.18*Math.sin(tt);render()}requestAnimationFrame(loop)}
+  addEventListener('resize',size);size();setMode('geo');requestAnimationFrame(loop);
+  // cycle modes once visible, until the user interacts
+  var cycled=false,userSet=false;$$('#orbSeg button').forEach(function(b){b.addEventListener('click',function(){userSet=true})});
+  if('IntersectionObserver' in window&&!reduce)new IntersectionObserver(function(e){if(e[0].isIntersecting&&!cycled){cycled=true;var seq=['homo','lumo','drho'],k=0;var iv=setInterval(function(){if(userSet||k>=seq.length){clearInterval(iv);return}setMode(seq[k++])},3200)}},{threshold:.5}).observe(stage);
+})();
+
+/* ---------- TD-DFT spectrum ---------- */
+(function(){
+  var data={
+    b3lyp:[[612,.03,'CT',24.1],[478,.71,'A',1.9],[441,.48,'D',1.2],[388,.09,'CT',19.5],[342,.21,'A',2.6]],
+    cam:[[462,.82,'A',2.1],[425,.55,'D',1.4],[410,.04,'CT',25.3],[338,.18,'A',2.8],[318,.12,'D',1.7]],
+    wb97:[[458,.84,'A',2.2],[421,.57,'D',1.4],[396,.04,'CT',25.8],[334,.19,'A',2.9],[314,.13,'D',1.8]]};
+  var exp=[[505,1,.085],[476,.32,.12],[452,.62,.11],[428,.22,.12],[350,.2,.25]];
+  var fn='cam',sig=.2,showExp=true,box=$('#specBox');
+  var W=900,H=330,L=58,R=20,T=24,Bm=46,l0=300,l1=700;
+  function X(l){return L+(l-l0)/(l1-l0)*(W-L-R)}function Y(v){return T+(1-v)*(H-T-Bm)}
+  var cmap={A:'--sky',D:'--emit',CT:'--ct'},cname={A:'local · acceptor',D:'local · donor',CT:'charge transfer'};
+  function draw(){
+    var st=data[fn],fmax=Math.max.apply(null,st.map(function(s){return s[1]}));
+    var pts=[],ymax=0,vals=[];for(var l=l0;l<=l1;l+=2){var E=1239.84/l,v=0;st.forEach(function(s){var e=1239.84/s[0];v+=s[1]*Math.exp(-Math.pow(E-e,2)/(2*sig*sig))});vals.push([l,v]);ymax=Math.max(ymax,v)}
+    var path='',area='M'+X(l0)+','+Y(0);vals.forEach(function(p,i){var s=X(p[0]).toFixed(1)+','+Y(p[1]/ymax*.92).toFixed(1);path+=(i?'L':'M')+s;area+='L'+s});area+='L'+X(l1)+','+Y(0)+'Z';
+    var ep='',ev=[],em=0;for(l=l0;l<=l1;l+=2){E=1239.84/l;v=0;exp.forEach(function(b){var e=1239.84/b[0];v+=b[1]*Math.exp(-Math.pow(E-e,2)/(2*b[2]*b[2]))});ev.push([l,v]);em=Math.max(em,v)}
+    ev.forEach(function(p,i){ep+=(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]/em*.92).toFixed(1)});
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Simulated TD-DFT absorption spectrum with stick transitions" style="min-width:600px;font-family:Times New Roman,Times,serif">';
+    // visible spectrum strip
+    s+='<defs><linearGradient id="vis" x1="0" x2="1"><stop offset="0" stop-color="#7a3cff"/><stop offset=".2" stop-color="#3a6bff"/><stop offset=".38" stop-color="#22c7d9"/><stop offset=".5" stop-color="#3ed67a"/><stop offset=".62" stop-color="#e6e13a"/><stop offset=".75" stop-color="#ff9a2e"/><stop offset="1" stop-color="#e3262e"/></linearGradient></defs>';
+    s+='<rect x="'+X(380)+'" y="'+(H-Bm+1)+'" width="'+(X(700)-X(380))+'" height="5" fill="url(#vis)" opacity=".85"/>';
+    for(l=300;l<=700;l+=50){s+='<line x1="'+X(l)+'" x2="'+X(l)+'" y1="'+T+'" y2="'+(H-Bm)+'" stroke="var(--line)" stroke-width="1"/><text x="'+X(l)+'" y="'+(H-Bm+24)+'" font-size="12.5" text-anchor="middle" fill="var(--muted)">'+l+'</text>'}
+    s+='<text x="'+((L+W-R)/2)+'" y="'+(H-4)+'" font-size="13" text-anchor="middle" fill="var(--muted)">Wavelength (nm)</text>';
+    s+='<text transform="translate(16 '+((T+H-Bm)/2)+') rotate(-90)" font-size="13" text-anchor="middle" fill="var(--muted)">Absorbance / f (normalised)</text>';
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--muted)"/>';
+    if(showExp)s+='<path d="'+ep+'" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5" opacity=".7"/>';
+    s+='<path d="'+area+'" fill="var(--violet)" opacity=".13"/><path d="'+path+'" fill="none" stroke="var(--violet)" stroke-width="2.6"/>';
+    st.forEach(function(t,i){var x=X(t[0]),y=Y(Math.max(.06,t[1]/fmax*.92));s+='<line x1="'+x+'" x2="'+x+'" y1="'+Y(0)+'" y2="'+y+'" stroke="var('+cmap[t[2]]+')" stroke-width="4" stroke-linecap="round"/><circle cx="'+x+'" cy="'+y+'" r="4.5" fill="var('+cmap[t[2]]+')"/><text x="'+x+'" y="'+(y-10)+'" font-size="12" text-anchor="middle" fill="var('+cmap[t[2]]+')" font-weight="600">S'+'₁₂₃₄₅'[i]+'</text>'});
+    var bright=st.reduce(function(a,b){return b[1]>a[1]?b:a}),d=1239.84/bright[0]-1239.84/505;
+    s+='<g font-size="12.5"><rect x="'+(W-R-246)+'" y="'+(T+2)+'" width="244" height="64" rx="8" fill="var(--plate)" stroke="var(--line)"/>';
+    s+='<line x1="'+(W-R-232)+'" x2="'+(W-R-206)+'" y1="'+(T+20)+'" y2="'+(T+20)+'" stroke="var(--violet)" stroke-width="2.6"/><text x="'+(W-R-198)+'" y="'+(T+24)+'" fill="var(--ink)">TD-DFT, '+({b3lyp:'B3LYP',cam:'CAM-B3LYP',wb97:'ωB97X-D'})[fn]+'</text>';
+    s+='<line x1="'+(W-R-232)+'" x2="'+(W-R-206)+'" y1="'+(T+42)+'" y2="'+(T+42)+'" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5" opacity="'+(showExp?.7:.2)+'"/><text x="'+(W-R-198)+'" y="'+(T+46)+'" fill="var(--ink)" opacity="'+(showExp?1:.4)+'">measured · Δ<tspan font-style="italic">E</tspan><tspan font-size="9" dy="3">bright</tspan><tspan dy="-3"> = '+(d>=0?'+':'')+d.toFixed(2)+' eV</tspan></text></g>';
+    s+='</svg>';box.innerHTML='<div class="scroll-x">'+s+'</div>';
+    $('#stTbl tbody').innerHTML=st.map(function(t,i){var E=1239.84/t[0];return '<tr class="'+(t[2]==='CT'?'ct':'')+'"><td><b>S'+'₁₂₃₄₅'[i]+'</b></td><td>'+E.toFixed(2)+'</td><td>'+t[0]+'</td><td>'+t[1].toFixed(2)+'</td><td><span class="pill '+(t[2]==='A'?'loc-a':t[2]==='D'?'loc-d':'ctp')+'">'+cname[t[2]]+'</span></td><td>'+t[3].toFixed(1)+'</td></tr>'}).join('');
+  }
+  $$('#funcSeg button').forEach(function(b){b.addEventListener('click',function(){fn=b.dataset.f;$$('#funcSeg button').forEach(function(x){x.classList.toggle('on',x===b)});draw()})});
+  $('#sig').addEventListener('input',function(e){sig=+e.target.value;$('#sigV').textContent=sig.toFixed(2)+' eV';draw()});
+  $('#showExp').addEventListener('change',function(e){showExp=e.target.checked;draw()});
+  draw();
+})();
+
+/* ---------- Liptay ---------- */
+(function(){
+  var mode='ea',box=$('#lipBox');var W=900,H=320,L=58,R=58,T=20,Bm=46;var n0=15500,n1=24500;
+  function X(n){return L+(n-n0)/(n1-n0)*(W-L-R)}
+  function band(n){if(mode==='ea')return Math.exp(-Math.pow((n-20000)/800,2)/2)+.42*Math.exp(-Math.pow((n-21350)/900,2)/2);
+    return Math.exp(-Math.pow((n-18700)/800,2)/2)+.42*Math.exp(-Math.pow((n-17350)/900,2)/2)}
+  function draw(){
+    var mu=+$('#lmu').value,al=+$('#lal').value,F=+$('#lf').value;
+    $('#lmuV').textContent=mu.toFixed(1)+' D';$('#lalV').textContent=al+' Å³';$('#lfV').textContent=F.toFixed(2)+' MV cm⁻¹';
+    var hN=25,ns=[],bv=[],g=[];for(var n=n0;n<=n1;n+=hN){ns.push(n);var b=band(n);bv.push(b);g.push(mode==='ea'?b/n:b/(n*n*n))}
+    var d1=[],d2=[];for(var i=0;i<ns.length;i++){var a=g[Math.max(0,i-1)],c=g[Math.min(ns.length-1,i+1)];d1.push((c-a)/(2*hN));d2.push((c-2*g[i]+a)/(hN*hN))}
+    function mxa(arr){var m=0;arr.forEach(function(v){m=Math.max(m,Math.abs(v))});return m||1}
+    var z1=ns.map(function(n,i){return n*d1[i]}),z2=ns.map(function(n,i){return n*d2[i]});var m1=mxa(z1),m2=mxa(z2);
+    var F2=F*F,cb=.45*al/1000,cc=Math.pow(mu/25,2),ca=mode==='sf'?-.55*Math.pow(mu/25,2):.04*al/1000;
+    var dA=[],dmu=[];for(i=0;i<ns.length;i++){var t2=cc*z2[i]/m2;dA.push(F2*(ca*bv[i]+cb*z1[i]/m1+t2));dmu.push(F2*t2)}
+    var pk=0;dA.forEach(function(v){pk=Math.max(pk,Math.abs(v))});var ref=Math.max(.22,pk*1.05);var Yd=function(v){return T+(H-T-Bm)*.5-(v/ref)*(H-T-Bm)*.48};
+    var Yb=function(v){return H-Bm-v*(H-T-Bm)*.95};
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Simulated '+(mode==='ea'?'electroabsorption':'Stark fluorescence')+' spectrum and its Liptay components" style="min-width:600px;font-family:Times New Roman,Times,serif">';
+    for(n=16000;n<=24000;n+=2000){s+='<line x1="'+X(n)+'" x2="'+X(n)+'" y1="'+T+'" y2="'+(H-Bm)+'" stroke="var(--line)"/><text x="'+X(n)+'" y="'+(H-Bm+22)+'" font-size="12.5" text-anchor="middle" fill="var(--muted)">'+(n/1000).toFixed(0)+'</text>'}
+    s+='<text x="'+((L+W-R)/2)+'" y="'+(H-4)+'" font-size="13" text-anchor="middle" fill="var(--muted)">Wavenumber ν̃ (10³ cm⁻¹)</text>';
+    var mid=Yd(0);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+mid+'" y2="'+mid+'" stroke="var(--muted)" stroke-dasharray="2 4"/>';
+    s+='<text transform="translate(18 '+((T+H-Bm)/2)+') rotate(-90)" font-size="13" text-anchor="middle" fill="var(--muted)">'+(mode==='ea'?'A(ν̃)':'I_F(ν̃)')+'</text>';
+    s+='<text transform="translate('+(W-14)+' '+((T+H-Bm)/2)+') rotate(90)" font-size="13" text-anchor="middle" fill="var(--accent)">'+(mode==='ea'?'ΔA':'ΔI_F')+' (field-induced)</text>';
+    var p='',a='M'+X(n0)+','+Yb(0);for(i=0;i<ns.length;i++){var q=X(ns[i]).toFixed(1)+','+Yb(bv[i]/1.1).toFixed(1);p+=(i?'L':'M')+q;a+='L'+q}a+='L'+X(n1)+','+Yb(0)+'Z';
+    s+='<path d="'+a+'" fill="var(--muted)" opacity=".08"/><path d="'+p+'" fill="none" stroke="var(--muted)" stroke-width="1.6"/>';
+    var clamp=function(v){return Math.max(T,Math.min(H-Bm,v))};
+    var pm='',pd='';for(i=0;i<ns.length;i++){pm+=(i?'L':'M')+X(ns[i]).toFixed(1)+','+clamp(Yd(dmu[i])).toFixed(1);pd+=(i?'L':'M')+X(ns[i]).toFixed(1)+','+clamp(Yd(dA[i])).toFixed(1)}
+    s+='<path d="'+pm+'" fill="none" stroke="var(--violet)" stroke-width="2" stroke-dasharray="5 4"/>';
+    s+='<path d="'+pd+'" fill="none" stroke="var(--accent)" stroke-width="2.8"/>';
+    var mx=0;dA.forEach(function(v){mx=Math.max(mx,Math.abs(v))});
+    s+='<text x="'+(L+10)+'" y="'+(T+16)+'" font-size="12.5" fill="var(--muted)">peak |Δ| ≈ '+(mx*11).toFixed(1)+' × 10⁻⁴ (illustrative scale)</text>';
+    s+='<text x="'+(L+10)+'" y="'+(T+34)+'" font-size="12.5" fill="var(--muted)">'+(mu>=10?'strong 2nd-derivative shape → charge-transfer character':'weak 2nd-derivative shape → locally excited state')+'</text>';
+    s+='</svg>';box.innerHTML='<div class="scroll-x">'+s+'</div>';
+  }
+  ['#lmu','#lal','#lf'].forEach(function(id){$(id).addEventListener('input',draw)});
+  $$('#lipSeg button').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.m;$$('#lipSeg button').forEach(function(x){x.classList.toggle('on',x===b)});draw()})});
+  draw();
+})();
+
+/* ---------- publications filter ---------- */
+$$('#pubSeg button').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.p;$$('#pubSeg button').forEach(function(x){x.classList.toggle('on',x===b)});$$('#pubs .pub').forEach(function(p){p.hidden=!(k==='all'||p.dataset.k===k)})})});
+
+/* ---------- contact ---------- */
+function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('show')},2200)}
+function copy(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('Copied to clipboard')},fallback)}else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copied to clipboard')}catch(e){toast('Copy failed: select and copy manually')}ta.remove()}}
+function compose(){var n=$('#cn').value.trim(),e=$('#ce').value.trim(),i=$('#ci').value.trim(),t=$('#ct').value,m=$('#cm').value.trim();
+  return {subj:'['+t+'] '+(n?'Message from '+n:'Message from your website'),body:m+'\n\n— '+(n||'')+(i?'\n'+i:'')+(e?'\n'+e:'')}}
+$('#sendBtn').addEventListener('click',function(){if(!$('#cm').value.trim()){toast('Please write a message first');$('#cm').focus();return}var c=compose();location.href='mailto:aminul.ac@yahoo.com?subject='+encodeURIComponent(c.subj)+'&body='+encodeURIComponent(c.body)});
+$('#copyMsg').addEventListener('click',function(){var c=compose();copy('To: aminul.ac@yahoo.com\nSubject: '+c.subj+'\n\n'+c.body)});
+$('#copySig').addEventListener('click',function(){copy('Md Aminul Islam\nM.Sc. Researcher & MEXT Scholar\nPhotophysical Chemistry Laboratory\nChemical and Biological Engineering, Muroran Institute of Technology, Hokkaido, Japan\nEA & Stark fluorescence spectroscopy · DFT/TD-DFT · Energy/charge transfer\naminul.ac@yahoo.com · md-aminulislam.github.io')});
+})();
+
+</script>
+</body>
+</html>
